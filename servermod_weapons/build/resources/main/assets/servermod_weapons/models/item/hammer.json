@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/hammer_custom",
+  "textures": {
+    "0": "servermod_weapons:item/hammer",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

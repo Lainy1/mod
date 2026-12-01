@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:item/split_soul_katana_custom",
+  "textures": {
+    "1": "servermod_weapons:item/split_soul_katana",
+    "2": "servermod_weapons:item/hair",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

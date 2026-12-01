@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:custom/sword",
+  "textures": {
+    "3": "servermod_weapons:block/animated_1",
+    "5": "servermod_weapons:block/animated_2",
+    "6": "servermod_weapons:block/sword",
+    "particle": "servermod_weapons:item/k"
+  }
+}

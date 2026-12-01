@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:item/sword_miwa_custom",
+  "textures": {
+    "0": "servermod_weapons:item/sword_miwa1",
+    "1": "servermod_weapons:item/silver",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

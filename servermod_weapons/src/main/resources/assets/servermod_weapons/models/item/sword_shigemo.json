@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:item/sword_shigemo_custom",
+  "textures": {
+    "0": "servermod_weapons:item/sword_shigemo",
+    "1": "servermod_weapons:item/sword_blade",
+    "1_0": "servermod_weapons:item/sword_okkotsu",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

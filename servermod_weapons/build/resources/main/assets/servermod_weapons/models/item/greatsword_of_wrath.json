@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/greatsword_of_wrath",
+  "textures": {
+    "0": "servermod_weapons:item/greatsword_of_wrath",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

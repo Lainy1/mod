@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: servermod_weapons
+Specification-Vendor: lainy
+Specification-Version: 1
+Implementation-Title: servermod_weapons
+Implementation-Version: 2.2.0
+Implementation-Vendor: lainy
+Implementation-Timestamp: 2026-11-28T16:54:29+1000
+

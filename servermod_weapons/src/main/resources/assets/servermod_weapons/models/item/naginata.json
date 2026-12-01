@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/naginata_custom",
+  "textures": {
+    "0": "servermod_weapons:item/naginata",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

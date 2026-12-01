@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "servermod_weapons:dark_repulser",
+      "required": false
+    }
+  ]
+}

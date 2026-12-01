@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:custom/halberdofpride",
+  "textures": {
+    "0": "servermod_weapons:item/halberd_of_pride",
+    "2": "servermod_weapons:item/halberd_of_pride",
+    "particle": "servermod_weapons:item/halberd_of_pride"
+  }
+}
+

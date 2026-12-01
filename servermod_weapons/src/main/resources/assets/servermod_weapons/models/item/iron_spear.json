@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/iron_spear",
+  "textures": {
+    "0": "servermod_weapons:item/iron_spear_texture",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

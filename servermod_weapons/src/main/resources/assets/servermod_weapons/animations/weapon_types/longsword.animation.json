@@ -1,0 +1,15 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.babylon_longsword.idle": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"weapon": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

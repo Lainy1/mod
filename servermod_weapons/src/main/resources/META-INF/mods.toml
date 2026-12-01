@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+
+[[mods]]
+modId="servermod_weapons"
+version="${mod_version}"
+displayName="Servermod Weapons"
+description="Weapon addon for Servermod"
+
+
+# Связка с Minecraft
+[[dependencies.servermod_weapons]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="NONE"
+    side="BOTH"

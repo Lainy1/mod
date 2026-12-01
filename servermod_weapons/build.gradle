@@ -1,0 +1,157 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '2.2.0'
+group = 'net.lainy.servermod_weapons'
+
+def mod_id = 'servermod_weapons'
+def mod_name = 'Servermod Weapons'
+def mod_version = '2.2.0'
+def mod_authors = 'lainy'
+def mod_license = 'MIT'
+def mod_description = 'Servermod Weapons'
+
+base {
+    archivesName = 'servermod_weapons'
+}
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+
+    copyIdeResources = true
+
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'REGISTRIES'
+
+            property 'forge.logging.console.level', 'debug'
+
+            args '--username', 'VIPcontrol'
+
+            // JVM аргументы для исправления краша Intel GPU (igxelpicd64.dll)
+            jvmArgs = [
+                '-Dsun.java2d.d3d=false',
+                '-Dorg.lwjgl.opengl.Window.undecorated=false',
+                '-Dforge.forceNoStencil=true',
+                '-Djava.awt.headless=false',
+                '-XX:+IgnoreUnrecognizedVMOptions'
+            ]
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            
+            // JVM аргументы для исправления краша Intel GPU (igxelpicd64.dll)
+            jvmArgs = [
+                '-Dsun.java2d.d3d=false',
+                '-Dorg.lwjgl.opengl.Window.undecorated=false',
+                '-Dforge.forceNoStencil=true',
+                '-Djava.awt.headless=false',
+                '-XX:+IgnoreUnrecognizedVMOptions'
+            ]
+            
+            // Безопасный режим для совместимости с проблемными драйверами
+            args '--safeMode'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+tasks.named('processResources', ProcessResources) {
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand([
+            mod_version: mod_version,
+            mod_id: mod_id,
+            mod_name: mod_name,
+            mod_authors: mod_authors,
+            mod_license: mod_license,
+            mod_description: mod_description
+        ])
+    }
+}
+
+repositories {
+    // Другие репозитории (например, mavenCentral())
+    flatDir {
+        dirs 'libs'
+    }
+
+    maven {
+        url = "https://maven.theillusivec4.top/"
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+    }
+
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.4')
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+
+    finalizedBy 'reobfJar'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifact jar
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/mcmodsrepo"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

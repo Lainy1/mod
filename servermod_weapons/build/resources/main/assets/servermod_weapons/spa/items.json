@@ -1,0 +1,444 @@
+{
+  "rules": [
+    {
+      "item": "servermod_weapons:locuslance",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:locuslance",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:iron_spear",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:iron_spear",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:spear_of_lust",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:spear_of_lust",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:diamond_spear",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:diamond_spear",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:netherite_spear",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:netherite_spear",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_spear",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_spear",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:samurai_naginata",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:samurai_naginata",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:naginata_netherite",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:naginata_netherite",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:tonbukiri",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:tonbukiri",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:tonbukiri_netherite",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:tonbukiri_netherite",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:kamayari",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:kamayari",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:kamayari_netherite",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:kamayari_netherite",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:staff_schierke",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:staff_schierke",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:diamond_staff",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:diamond_staff",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:netherite_staff",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:netherite_staff",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_staff",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_staff",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:g_staff",
+      "type": "swing",
+      "kind": "spear"
+    },
+    {
+      "item": "servermod_weapons:g_staff",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:witchsbroom",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:halberd_of_pride",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:halberd_of_pride",
+      "type": "hold",
+      "animation": "hold_spear"
+    },
+    {
+      "item": "servermod_weapons:tetsubo",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:tetsubo_netherite",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:ritta",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:poltergeist",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:greataxe_of_gluttony",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:zodd_axe",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:bazuso_axe",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:axe_of_the_gnomes",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:hammer_axe",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:snake_lord",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:iron_axe",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:iron_scythe",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:scythe_of_sloth",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:kos",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:kos_2",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:sek",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:iron_smithhammer",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:golden_smithhammer",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:diamond_smithhammer",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:netherite_smithhammer",
+      "type": "swing",
+      "kind": "axe"
+    },
+    {
+      "item": "servermod_weapons:kosty",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:diamond_claws",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:netherite_claws",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_claws",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:shuko",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:shuko_netherite",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:shuriken",
+      "type": "swing",
+      "kind": "punch"
+    },
+    {
+      "item": "servermod_weapons:diamond_sickle",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:netherite_sickle",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:dragonsteel_sickle",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:behelit_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:ds4",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:lastgg",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:skull_knight_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:sylph_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:first_zodd_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:penultimate_zodd_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:horse_killing",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:1997hkilling",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:swordgrunbeldshield",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:reversegun",
+      "type": "hold",
+      "animation": "hold_crossbow"
+    },
+    {
+      "item": "servermod_weapons:grunbeldshieldcrossbow",
+      "type": "hold",
+      "animation": "hold_crossbow"
+    },
+    {
+      "item": "servermod_weapons:elucidator",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:dark_repulser",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:blue_rose",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:shining_light",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:kagemitsu_g4",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:night_sky",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:excalibur",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:great_sword",
+      "type": "swing",
+      "kind": "sword"
+    },
+    {
+      "item": "servermod_weapons:liberator",
+      "type": "swing",
+      "kind": "sword"
+    }
+  ]
+}

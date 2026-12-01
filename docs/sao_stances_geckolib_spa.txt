@@ -1,0 +1,96 @@
+================================================================================
+SPECIFICATION: 9 SAO COMBAT STANCES (GECKOLIB 4 + SMOOTHPLAYERANIMATIONS 2.X)
+TARGET: Minecraft Forge 1.20.1 | Package: net.lainy.servermod_skills
+CANON: Sword Art Online Anime (Aincrad / ALO silhouettes, guards, footwork, sprint)
+================================================================================
+
+[0. GLOBAL ANIMATION & RIG RULES]
+- Libraries: GeckoLib 4 (entity/item/armor/VFX controllers) + SmoothPlayerAnimations 2.x (articulated player skeleton: head, torso/chest, left_arm, left_forearm, left_hand, right_arm, right_forearm, right_hand, left_leg, left_shin, left_foot, right_leg, right_shin, right_foot, plus weapon/scabbard pivot bones).
+- Vanilla suppression: While a combat stance is active, suppress vanilla idle/walk/swing overrides on the affected body parts so stance angles hold cleanly.
+- Seamless skill handoff (t = 0.0s): Every combat skill MUST define its wind-up start pose (t = 0.0s) matching the exact bone angles of its parent stance at the moment of LMB activation, preventing pops or snaps back to vanilla pose.
+- Transition-in: Smooth blend over 0.25s-0.35s when entering a stance.
+- Idle breathing loop (1.8s cycle): Subtle sinusoidal breathing on chest/torso and micro-sway on arms/blade so the character stays alive without stiff freeze-framing.
+- Movement blending: During normal walk/jog, lower limbs animate locomotion while upper body/arms preserve the stance guard unless a stance defines a dedicated sprint pose.
+
+--------------------------------------------------------------------------------
+[STANCE 1: ONE-HANDED SWORD (Kirito's Classic Aincrad Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Kirito's standard one-handed sword guard in Aincrad (Floor 1-75 duels and field combat).
+- Footwork & lower body: Left foot slightly forward, right foot back, knees softly bent (~10-15 deg) for springy balance.
+- Torso & head: Torso rotated ~20-25 deg toward the left-front, slight forward lean (~5 deg), head locked on target.
+- Arms & weapon: Right arm held back and slightly down-outward with elbow bent (~35-45 deg), blade angled back-downward ready to launch into a slash or thrust; left arm bent at the elbow in front of torso/mid-section for balance.
+- Sprint: Lean slightly forward (~12 deg), keep right blade angled back-clear of ground, left arm pumping naturally.
+
+--------------------------------------------------------------------------------
+[STANCE 2: CURVED SWORD (Klein's Aggressor Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Klein's wide, assertive curved-blade stance in Aincrad.
+- Footwork & lower body: Wide, low, grounded stance; knees bent (~18-22 deg) to absorb heavy exchanges and pivot fast.
+- Torso & head: Torso angled ~25 deg with a bold forward commitment (~8 deg), eyes fixed on opponent.
+- Arms & weapon: Two-handed or dominant-hand-led guard with curved blade raised diagonally upward across the front-right/shoulder line, point angled toward the enemy's guard/upper line, ready for sweeping cuts.
+- Sprint: Low charging crouch with blade held ready across the front guard line.
+
+--------------------------------------------------------------------------------
+[STANCE 3: TWO-HANDED BATTLE AXE (Agil's Heavy Vanguard Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Agil's massive two-handed battle axe guard in Aincrad.
+- Footwork & lower body: Wide heavy stance, feet planted broad, knees bent (~20 deg) to anchor against high-impact cleaves.
+- Torso & head: Broad-shouldered upright/slight-forward posture (~6 deg), steady gaze.
+- Arms & weapon: Both hands grip the long haft—lower hand near the pommel/base, upper hand higher up the shaft—holding the heavy axe head raised high above the left/front-left shoulder line, blade edge angled forward for a crushing downward/diagonal cleave.
+- Sprint: Heavy stride with axe haft angled back over the shoulder so the blade clears obstacles cleanly.
+
+--------------------------------------------------------------------------------
+[STANCE 4: TWO-HANDED SWORD (Heavy Greatsword Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Heavy two-handed greatsword guard from SAO floor combat.
+- Footwork & lower body: Firm wide base, knees bent (~15-20 deg) to support weapon mass and momentum.
+- Torso & head: Slight counter-lean (~3-5 deg) or squared power posture, eyes on target.
+- Arms & weapon: Both hands on the long grip positioned near/above the right shoulder; greatsword blade angled back-upward (~40-50 deg) ready for a wide overhead or sweeping heavy strike.
+- Sprint: Greatsword held at a controlled diagonal across the body/shoulder with forward body lean.
+
+--------------------------------------------------------------------------------
+[STANCE 5: RAPIER (Asuna "The Flash" Thrust Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Asuna's fast, poised rapier fencing guard in Aincrad.
+- Footwork & lower body: Bladed/fencing alignment—front leg (left or lead) extended forward with knee bent (~15 deg), rear leg angled for explosive lunges.
+- Torso & head: Sideways/angled rapier profile (~35-45 deg turn), upright yet poised torso, sharp focus on target.
+- Arms & weapon: Sword arm extended forward with a slight natural elbow bend (~15-25 deg), rapier tip aimed directly at the opponent's chest/throat line for instant thrusts; off-hand held back and slightly up for counterweight and balance.
+- Sprint: Rapid athletic advance with rapier point kept aligned toward the threat line.
+
+--------------------------------------------------------------------------------
+[STANCE 6: DAGGER (Silica's Agile Skirmisher Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Silica's nimble dagger stance in Aincrad.
+- Footwork & lower body: Light, springy footwork, knees bent (~15 deg), weight balanced on balls of feet for rapid sidesteps and backsteps.
+- Torso & head: Compact, slightly crouched posture (~8 deg forward), alert head tracking.
+- Arms & weapon: Dagger hand held close to hip/rib line with elbow bent, blade angled forward-upward for quick jabs and slashes; free hand raised near chest/guard line for balance and defense.
+- Sprint: Light, agile sprint with dagger tucked close to avoid snagging.
+
+--------------------------------------------------------------------------------
+[STANCE 7: MARTIAL ARTS (Unarmed / Hand-to-Hand Combat Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: SAO unarmed martial arts / fist-and-kick combat stance.
+- Footwork & lower body: Staggered martial stance (lead foot forward, rear foot back), knees bent (~18 deg) for kicking and stepping power.
+- Torso & head: Torso slightly twisted (~20 deg), chin tucked, shoulders relaxed yet ready.
+- Arms & weapon: Both hands closed in tight fists; lead fist forward at chest/chin guard height with elbow bent (~60-75 deg), rear fist tucked close to jaw/ribs to protect against counters.
+- Sprint: Controlled athletic sprint with fists kept near guard height.
+
+--------------------------------------------------------------------------------
+[STANCE 8: KATANA (Iaido / Katana + Waist Scabbard Guard)]
+--------------------------------------------------------------------------------
+- Canon reference: Samurai/katana swordsmanship in SAO/ALO (sheathed draw / iaido readiness and katana guard).
+- Scabbard attachment: Render katana scabbard (saya) attached to the left hip/waist angled downward-back (~25-35 deg).
+- Footwork & lower body: Balanced grounded stance, knees slightly bent (~15 deg), ready to step and draw or cut.
+- Torso & head: Composed, focused posture, eyes locked on the opponent.
+- Arms & weapon: In sheathed/iaido state, left hand steadies the scabbard mouth (koiguchi) at the left hip while right hand grips the hilt (tsuka) ready for a lightning draw; when drawn, katana is held in a crisp two-handed or one-handed samurai guard with clean edge alignment.
+- Sprint: Crisp forward sprint with scabbard/blade secured cleanly at the side.
+
+--------------------------------------------------------------------------------
+[STANCE 9: DUAL BLADES (Kirito's Dual-Wielding Unique Skill)]
+--------------------------------------------------------------------------------
+- Activation condition (STRICT): Active ONLY when MAIN_HAND is `servermod_weapons:elucidator` AND OFF_HAND is `servermod_weapons:dark_repulser`.
+- Entry animation (0.40s): Upon equipping/activating the pair, cross both blades in front of the chest (Elucidator and Dark Repulser crossing in an X across the front guard) before parting into the combat stance.
+- Footwork & lower body: Low, predatory combat stance, knees bent (~18-22 deg) for explosive dashes and multi-hit combinations.
+- Torso & head: Slight forward lean (~10 deg), intense gaze fixed on target.
+- Arms & weapons: Right hand (Elucidator) pulled back-outward near hip/flank line; left hand (Dark Repulser) positioned forward-outward with elbow bent, creating an asymmetrical twin-blade frame ready for rapid alternating strikes.
+- Kirito signature sprint: Distinct low-slung high-speed sprint with torso leaned forward and both blades swept back aerodynamically alongside the body, matching Kirito's iconic dash in SAO.

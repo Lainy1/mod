@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "servermod_armors:item/samurai/battlemage/mage_samurai_leggings_tint",
+    "layer1": "servermod_armors:item/samurai/battlemage/mage_samurai_leggings_gold"
+  }
+}

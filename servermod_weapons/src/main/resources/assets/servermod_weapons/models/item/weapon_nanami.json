@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/wepon_nanami_custom",
+  "textures": {
+    "0": "servermod_weapons:item/wepon_nanami",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

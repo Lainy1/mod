@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/celestial_crafting_table",
+  "textures": {
+    "1": "servermod_weapons:item/celestial_crafting_table",
+    "particle": "servermod_weapons:item/celestial_crafting_table"
+  }
+}

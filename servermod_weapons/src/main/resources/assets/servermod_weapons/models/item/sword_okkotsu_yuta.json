@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:item/sword_okkotsu_custom",
+  "textures": {
+    "0": "servermod_weapons:item/sword_okkotsu",
+    "1": "servermod_weapons:item/sword_blade",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

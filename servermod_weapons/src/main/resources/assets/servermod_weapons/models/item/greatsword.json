@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:custom/greatsword",
+  "textures": {
+    "0": "servermod_weapons:item/greatsword_texture",
+    "2": "servermod_weapons:item/greatsword_texture",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

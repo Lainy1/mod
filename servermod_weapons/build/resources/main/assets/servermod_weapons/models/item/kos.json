@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:custom/sickle",
+  "textures": {
+    "0": "servermod_weapons:block/sickletex",
+    "particle": "servermod_weapons:item/k"
+  }
+}

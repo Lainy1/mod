@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:custom/battle_axe",
+  "textures": {
+    "2": "servermod_weapons:block/texture",
+    "particle": "servermod_weapons:item/k"
+  }
+}

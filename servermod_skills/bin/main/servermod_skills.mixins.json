@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.lainy.servermod_skills.mixin",
+  "plugin": "net.lainy.servermod_skills.mixin.ServerModSkillsMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "servermod_skills.refmap.json",
+  "client": [
+    "HumanoidModelMixin",
+    "ItemInHandLayerMixin",
+    "SpaRigPlayerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

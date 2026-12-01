@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "servermod_armors:item/kitsune_mask3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "servermod_armors:item/kitsune_mask2d"
+    },
+    "ground": {
+      "parent": "servermod_armors:item/kitsune_mask2d"
+    },
+    "fixed": {
+      "parent": "servermod_armors:item/kitsune_mask3d"
+    }
+  },
+  "textures": {}
+}

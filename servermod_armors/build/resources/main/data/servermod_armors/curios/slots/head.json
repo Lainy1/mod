@@ -1,0 +1,6 @@
+{
+  "order": 10,
+  "size": 1,
+  "icon": "minecraft:item/empty_armor_slot_helmet",
+  "drop_rule": "keep_inventory"
+}

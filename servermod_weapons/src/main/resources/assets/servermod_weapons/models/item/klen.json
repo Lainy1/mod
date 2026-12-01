@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/dagger",
+  "textures": {
+    "2": "servermod_weapons:block/texture",
+    "3": "servermod_weapons:block/bow",
+    "particle": "servermod_weapons:item/k"
+  }
+}

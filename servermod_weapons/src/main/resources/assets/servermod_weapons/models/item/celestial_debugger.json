@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "servermod_weapons:item/celestial_debugger"
+  }
+}

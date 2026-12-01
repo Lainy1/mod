@@ -1,0 +1,205 @@
+================================================================================
+SPECIFICATION: 53 SAO SWORD SKILLS & COMBO TECHNIQUES (GECKOLIB 4 + SPA 2.X)
+TARGET: Minecraft Forge 1.20.1 | Package: net.lainy.servermod_skills
+CANON: Sword Art Online Anime (Signature Sword Skills & Iconic Combos)
+================================================================================
+
+[GLOBAL SKILL EXECUTION RULES]
+- Input & Stance Lock: Skills trigger on LMB/skill activation while in the matching weapon stance; t = 0.0s starts cleanly from the active stance pose.
+- Hit-window & i-frames: Each strike window applies damage at the apex of the blade/limb arc and manages target invulnerability frames cleanly so multi-hit skills register every canon hit.
+- Dual Blades rule: All Dual Blades skills require `servermod_weapons:elucidator` in MAIN_HAND and `servermod_weapons:dark_repulser` in OFF_HAND.
+
+--------------------------------------------------------------------------------
+[CLASS 1: ONE-HANDED SWORD — 8 SKILLS]
+--------------------------------------------------------------------------------
+1. Horizontal Square (ホリゾンタル・スクエア)
+   - Anime canon: Kirito's iconic 4-hit horizontal square slash sequence.
+   - Motion: Four fast horizontal/angled slashes tracing a square pattern in front of the target with tight pivots and crisp blade trails.
+2. Vertical (バーティカル)
+   - Anime canon: Kirito's single high-power overhead-to-downward vertical cleave.
+   - Motion: High overhead wind-up, full-body snap downward along a straight vertical plane.
+3. Slant (スラント)
+   - Anime canon: Fast diagonal slash from upper-side down across the torso.
+   - Motion: Quick angled wind-up and sharp diagonal cut with hip/shoulder rotation.
+4. Sonic Leap (ソニック・リープ)
+   - Anime canon: High-speed leaping lunge thrust/slash closing distance in a flash.
+   - Motion: Explosive forward leap with extended blade arc and impact burst on landing/contact.
+5. Vorpal Strike (ヴォーパル・ストライク)
+   - Anime canon: Heavy charged thrust/pierce with a bright glowing tip and massive single-target force.
+   - Motion: Brief focused pull-back to hip/shoulder, then a straight, high-velocity piercing lunge.
+6. Sharp Nail (シャープ・ネイル)
+   - Anime canon: Rapid twin upward-angled slash combo striking low-to-high in quick succession.
+   - Motion: Two snappy rising diagonal cuts with clean follow-through.
+7. Rage Spike (レイジ・スパイク)
+   - Anime canon: Leaping slam strike driving the blade downward with shockwave impact.
+   - Motion: Aerial rise followed by a heavy downward strike into the target/ground.
+8. Savage Fulcrum (サヴェージ・フルクラム)
+   - Anime canon: Spinning/pivoting multi-angle slash combo chaining momentum through the target.
+   - Motion: Fluid body pivot combining angled slashes and a decisive finishing cut.
+
+--------------------------------------------------------------------------------
+[CLASS 2: CURVED SWORD — 5 SKILLS]
+--------------------------------------------------------------------------------
+9. Meteor Break (メテオ・ブレイク)
+   - Anime canon: Klein's heavy plunging/cleaving curved-blade strike.
+   - Motion: Raised curved blade swept down with full upper-body weight and impact flare.
+10. Crescent Slash (クレセント・スラッシュ)
+    - Anime canon: Wide sweeping crescent arc matching the curved blade's geometry.
+    - Motion: Broad curved swing cutting a wide arc across front-facing foes.
+11. Whirling Edge (ワーリング・エッジ)
+    - Anime canon: Spinning curved-blade cleave hitting around the user's guard arc.
+    - Motion: Rapid rotational turn with curved blade extended along the swing plane.
+12. Viper Fang (ヴァイパー・ファング)
+    - Anime canon: Fast snapping strike/lunge mimicking a striking viper.
+    - Motion: Coiled stance into a sudden snapping thrust/slash.
+13. Crimson Arc (クリムゾン・アーク)
+    - Anime canon: Sweeping rising-and-cutting arc with fiery/crimson trail energy.
+    - Motion: Low-to-high sweeping arc followed by a sharp finishing slash.
+
+--------------------------------------------------------------------------------
+[CLASS 3: TWO-HANDED BATTLE AXE — 5 SKILLS]
+--------------------------------------------------------------------------------
+14. Avalanche (アヴァランチ)
+    - Anime canon: Agil's crushing heavy axe slam/cleave.
+    - Motion: High overhead lift of the heavy axe and a bone-rattling downward smash.
+15. Earthquake (アースクエイク)
+    - Anime canon: Ground-shaking heavy axe impact sending shockwaves outward.
+    - Motion: Deep overhead wind-up and heavy slam into the ground/target plane.
+16. Whirlwind Cleave (ワールウィンド・クリーヴ)
+    - Anime canon: Wide heavy spinning cleave using the axe's full reach and mass.
+    - Motion: Full-body rotational sweep keeping the heavy blade level through the arc.
+17. Shatter Impact (シャッター・インパクト)
+    - Anime canon: Armor-crushing heavy strike focused on a single devastating blow.
+    - Motion: Compact power draw-back and forceful forward cleave.
+18. Iron Breaker (アイアン・ブレイカー)
+    - Anime canon: High-commitment two-handed smash meant to break heavy guards.
+    - Motion: Deliberate overhead raise and powerful downward/diagonal axe blow.
+
+--------------------------------------------------------------------------------
+[CLASS 4: TWO-HANDED SWORD — 5 SKILLS]
+--------------------------------------------------------------------------------
+19. Titan's Hand (タイタンズ・ハンド)
+    - Anime canon: Massive heavy greatsword sweep/cleave with huge reach.
+    - Motion: Wide greatsword draw-back and broad sweeping cleave across the front.
+20. Guillotine (ギロチン)
+    - Anime canon: High overhead execution-style greatsword chop.
+    - Motion: Greatsword raised high and driven straight down with heavy momentum.
+21. Earthshaker (アースシェイカー)
+    - Anime canon: Heavy downward greatsword slam triggering a ground shockwave.
+    - Motion: High lift and heavy slam into the impact point.
+22. Tempest Edge (テンペスト・エッジ)
+    - Anime canon: Fast sweeping greatsword slash cutting a wide gale arc.
+    - Motion: Pivoting torso rotation driving a wide horizontal/diagonal greatsword cut.
+23. Dragon Fang (ドラゴン・ファング)
+    - Anime canon: Fierce rising-and-cleaving greatsword strike.
+    - Motion: Upward-angled drive followed by a heavy finishing slash.
+
+--------------------------------------------------------------------------------
+[CLASS 5: RAPIER — 6 SKILLS]
+--------------------------------------------------------------------------------
+24. Linear (リニア)
+    - Anime canon: Asuna's signature lightning-fast straight thrust.
+    - Motion: Ultra-fast straight-line lunge with extended rapier arm and pinpoint tip strike.
+25. Quadruple Pain (クアドルプル・ペイン)
+    - Anime canon: Asuna's rapid four-thrust precision combo hitting vital points in sequence.
+    - Motion: Four rapid, exact thrusts in quick succession with minimal recovery between stabs.
+26. Flashing Penetrator (フラッシング・ペネトレーター)
+    - Anime canon: High-speed piercing dash/thrust leaving a bright flash trail.
+    - Motion: Explosive forward step/lunge driving the rapier straight through the target line.
+27. Star Splash (スター・スプラッシュ)
+    - Anime canon: Asuna's rapid multi-hit thrust flurry (8-hit precision combo).
+    - Motion: Blinding sequence of eight fast thrusts/stabs focused tightly on the target.
+28. Needle Thrust (ニードル・スラスト)
+    - Anime canon: Sharp, pinpoint thrust aimed at a single small opening.
+    - Motion: Controlled fencing guard to a crisp, accurate forward stab.
+29. Pierce Fang (ピアース・ファング)
+    - Anime canon: Fast lunge thrust with a sharp upward/forward flick.
+    - Motion: Quick forward step and piercing thrust with clean snap-back.
+
+--------------------------------------------------------------------------------
+[CLASS 6: DAGGER — 5 SKILLS]
+--------------------------------------------------------------------------------
+30. Quick Thrust (クイック・スラスト)
+    - Anime canon: Fast close-range dagger stab.
+    - Motion: Rapid short-range thrust from the hip/guard stance.
+31. Shadow Stitch (シャドウ・スティッチ)
+    - Anime canon: Agile darting slash/stab exploiting openings around the target.
+    - Motion: Quick sidestep/dash with a fast close-quarters blade strike.
+32. Twin Fang (ツイン・ファング)
+    - Anime canon: Rapid two-hit dagger strike in quick succession.
+    - Motion: Two fast alternating slashes/stabs with crisp wrist/arm snap.
+33. Flash Dagger (フラッシュ・ダガー)
+    - Anime canon: Blink-fast close-range strike with a bright flash accent.
+    - Motion: Sudden forward burst and immediate close-range slash.
+34. Backstab Edge (バックスタブ・エッジ)
+    - Anime canon: Flanking/evasive strike targeting behind/beside the opponent.
+    - Motion: Fast lateral/flanking step and sharp close-range strike.
+
+--------------------------------------------------------------------------------
+[CLASS 7: MARTIAL ARTS — 5 SKILLS]
+--------------------------------------------------------------------------------
+35. Flash Strike (フラッシュ・ストライク)
+    - Anime canon: Fast straight/snap punch delivered with speed and clean form.
+    - Motion: Snappy forward punch from guard with hip rotation and rapid retraction.
+36. Rising Dragon (ライジング・ドラゴン)
+    - Anime canon: Rising uppercut/upward strike lifting momentum upward.
+    - Motion: Knee bend into an explosive upward-driving strike.
+37. Cyclone Kick (サイクロン・キック)
+    - Anime canon: Spinning kick sweeping through targets in an arc.
+    - Motion: Pivot on supporting leg and sweep a high/mid kick across the arc.
+38. Meteor Kick (メテオ・キック)
+    - Anime canon: Leaping/falling heavy kick slamming downward onto the target.
+    - Motion: Airborne elevation followed by a powerful downward kick strike.
+39. Palm Breaker (パーム・ブレイカー)
+    - Anime canon: Focused open-palm/concussive strike pushing force into the target.
+    - Motion: Forward step with a driving palm/concussive thrust and full-body brace.
+
+--------------------------------------------------------------------------------
+[CLASS 8: KATANA — 5 SKILLS]
+--------------------------------------------------------------------------------
+40. Flash Draw / Iai Slash (居合斬り・フラッシュ・ドロー)
+    - Anime canon: Lightning-fast iaido draw-and-cut in one seamless motion.
+    - Motion: Explosive draw from the hip scabbard directly into a razor-sharp horizontal/diagonal slash, followed by a clean re-sheathe/guard.
+41. Crescent Moon (クレセント・ムーン)
+    - Anime canon: Sweeping moon-arc katana slash.
+    - Motion: Smooth curved slash tracing a crescent arc across the target.
+42. Phantom Cut (ファントム・カット)
+    - Anime canon: Ultra-fast slash leaving a lingering afterimage/blade trail.
+    - Motion: Instantaneous-feeling slash with sharp body snap and crisp trail.
+43. Gale Slash (ゲイル・スラッシュ)
+    - Anime canon: Swift wind-cutting katana stroke.
+    - Motion: Fast horizontal/diagonal cut with clean follow-through.
+44. Void Edge (ヴォイド・エッジ)
+    - Anime canon: Silent, precision katana strike with minimal wasted motion.
+    - Motion: Controlled focus and a clean, decisive slash through the target.
+
+--------------------------------------------------------------------------------
+[CLASS 9: DUAL BLADES — 9 SKILLS (REQUIRES ELUCIDATOR + DARK REPULSER)]
+--------------------------------------------------------------------------------
+45. Starburst Stream (スターバースト・ストリーム)
+    - Anime canon: Kirito's iconic 16-hit high-speed dual-blade combo barrage (Gleam Eyes battle).
+    - Motion: Relentless, high-tempo alternating torrent of 16 slashes/strikes from both Elucidator and Dark Repulser with rapid footwork and glowing trails, finishing with a heavy dual-blade finisher.
+46. The Eclipse (ジ・エクリプス)
+    - Anime canon: Kirito's legendary 27-hit dual-blade combo technique.
+    - Motion: Extended high-speed 27-strike dual-blade sequence weaving left and right blades in rapid arcs, thrusts, and crosses, culminating in a decisive final strike.
+47. Double Circular (ダブル・サーキュラー)
+    - Anime canon: Dual blades sweeping circular/figure-eight arcs simultaneously.
+    - Motion: Both blades carving sweeping circular/rotational arcs around the target.
+48. Cross Slash / X-Slash (クロス・スラッシュ)
+    - Anime canon: Crossing twin blades in an X-cut across the opponent.
+    - Motion: Both blades sweeping diagonally to intersect in a sharp X-slash.
+49. Nova Ascension (ノヴァ・アセンション)
+    - Anime canon: Rising dual-blade combo driving upward with twin slashes.
+    - Motion: Ascending movement paired with alternating twin-blade slashes.
+50. Sonic Blade (ソニック・ブレード)
+    - Anime canon: High-speed dashing dual-blade strike cutting through in a flash.
+    - Motion: Rapid forward dash with twin blades angled for a high-speed strike.
+51. Tempest Dance (テンペスト・ダンス)
+    - Anime canon: Flowing, continuous twin-blade whirling combo.
+    - Motion: Fluid spinning/weaving combo chaining twin-blade slashes without pause.
+52. Soul Divider (ソウル・ディバイダー)
+    - Anime canon: Heavy twin-blade splitting strike focused on massive impact.
+    - Motion: Synchronized heavy wind-up and powerful twin-blade cleave.
+53. Final Burst (ファイナル・バースト)
+    - Anime canon: High-impact dual-blade finisher releasing full combo momentum.
+    - Motion: Decisive closing strike with both blades and an intense impact burst.

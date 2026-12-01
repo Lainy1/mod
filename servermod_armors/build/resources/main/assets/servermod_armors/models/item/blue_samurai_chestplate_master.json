@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "servermod_armors:item/samurai/blue_samurai_chestplate_master"
+  }
+}

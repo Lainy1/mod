@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/fester_life_blade_custom",
+  "textures": {
+    "0": "servermod_weapons:item/fester_life_blade",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "imported_model_0a793ba7",
+  "source": "sketchfab",
+  "source_url": "https://sketchfab.com/3d-models/ae86-trueno-minecraft-wip-e663bd9fadcb4284a8fbdc7ae061b60f",
+  "format": "minecraft_item_model",
+  "imported": true,
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "servermod_armors:item/imported_model_0a793ba7"
+  },
+  "description": "РњРѕРґРµР»СЊ СЃРѕ Sketchfab: https://sketchfab.com/3d-models/ae86-trueno-minecraft-wip-e663bd9fadcb4284a8fbdc7ae061b60f",
+  "vertices": [],
+  "faces": [],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}
+
+
+
+

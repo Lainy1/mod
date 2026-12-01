@@ -1,0 +1,10 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "servermod_armors:item/golden_mage_chestplate"
+  }
+}
+
+
+
+

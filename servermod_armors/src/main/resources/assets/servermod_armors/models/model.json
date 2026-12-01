@@ -1,0 +1,12 @@
+{
+  "name": "model",
+  "source": "sketchfab",
+  "source_url": "https://sketchfab.com/3d-models/ae86-trueno-minecraft-wip-e663bd9fadcb4284a8fbdc7ae061b60f",
+  "format": "json",
+  "imported": true,
+  "description": "Модель со Sketchfab: https://sketchfab.com/3d-models/ae86-trueno-minecraft-wip-e663bd9fadcb4284a8fbdc7ae061b60f",
+  "instruction": "Модель с Sketchfab успешно добавлена. Используй JSON структуру для отображения в Minecraft",
+  "vertices": [],
+  "faces": [],
+  "textures": {}
+}

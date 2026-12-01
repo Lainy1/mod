@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/daggerofgreed",
+  "textures": {
+    "0": "servermod_weapons:item/daggerofgreed",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/spearoflust",
+  "textures": {
+    "0": "servermod_weapons:item/spearoflust",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

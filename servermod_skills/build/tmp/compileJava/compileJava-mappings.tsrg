@@ -1,0 +1,7 @@
+net/lainy/servermod_skills/mixin/HumanoidModelMixin head f_102808_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin hat f_102809_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin body f_102810_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin rightArm f_102811_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin leftArm f_102812_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin rightLeg f_102813_
+net/lainy/servermod_skills/mixin/HumanoidModelMixin leftLeg f_102814_

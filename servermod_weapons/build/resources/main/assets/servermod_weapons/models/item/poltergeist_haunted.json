@@ -1,0 +1,6 @@
+{
+  "parent": "servermod_weapons:item/poltergeist",
+  "textures": {
+    "0": "servermod_weapons:item/poltergeist_haunted"
+  }
+}

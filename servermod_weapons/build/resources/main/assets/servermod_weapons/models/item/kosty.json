@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:custom/brass_knuckles",
+  "textures": {
+    "0": "servermod_weapons:block/brass_knuckles",
+    "particle": "servermod_weapons:item/brass_knuckles"
+  }
+}

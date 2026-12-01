@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+
+[[mods]]
+modId="servermod_armors"
+version="2.2.0"
+displayName="Armor Servermod"
+description="Armor addon for Servermod"
+
+[[dependencies.servermod_armors]]
+    modId="servermod"
+    mandatory=true
+    versionRange="[2.1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.servermod_armors]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="NONE"
+    side="BOTH"
+

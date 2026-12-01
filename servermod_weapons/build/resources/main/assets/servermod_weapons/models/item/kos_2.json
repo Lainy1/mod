@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:custom/scythe",
+  "textures": {
+    "1": "servermod_weapons:block/scythe",
+    "particle": "servermod_weapons:item/k"
+  }
+}

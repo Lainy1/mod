@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/stonegreatsword",
+  "textures": {
+    "0": "servermod_weapons:item/stonegreatsword_texture",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

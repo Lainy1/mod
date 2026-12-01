@@ -1,0 +1,90 @@
+{
+  "parent": "servermod_weapons:item/liberator_shield",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        28,
+        -45,
+        0
+      ],
+      "translation": [
+        1.5,
+        -1.5,
+        2.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        28,
+        -45,
+        0
+      ],
+      "translation": [
+        1.5,
+        -1.5,
+        2.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        5
+      ],
+      "translation": [
+        -4.0,
+        0.5,
+        0.5
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        -5
+      ],
+      "translation": [
+        4.0,
+        0.5,
+        0.5
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    "gui": {
+      "rotation": [
+        12,
+        160,
+        0
+      ],
+      "translation": [
+        0,
+        -0.5,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

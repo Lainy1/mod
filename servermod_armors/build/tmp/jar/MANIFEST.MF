@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: servermod_armors
+Specification-Vendor: Lainy
+Specification-Version: 1
+Implementation-Title: servermod_armors
+Implementation-Version: 2.2.0
+Implementation-Vendor: Lainy
+Implementation-Timestamp: 2026-11-28T16:55:32+1000
+

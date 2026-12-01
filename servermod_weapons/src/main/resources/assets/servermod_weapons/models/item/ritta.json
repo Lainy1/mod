@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:custom/ritta",
+  "textures": {
+    "0": "servermod_weapons:block/texture_ritta",
+    "1": "servermod_weapons:block/texture_ritta1",
+    "2": "servermod_weapons:block/texture_ritta2",
+    "particle": "servermod_weapons:item/k"
+  }
+}

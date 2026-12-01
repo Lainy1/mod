@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/dragongreatsword",
+  "textures": {
+    "0": "servermod_weapons:item/dragonblade_texture",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

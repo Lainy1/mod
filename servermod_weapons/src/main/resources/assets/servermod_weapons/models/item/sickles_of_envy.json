@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/sickleofenvy",
+  "textures": {
+    "0": "servermod_weapons:item/sickleofenvy",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

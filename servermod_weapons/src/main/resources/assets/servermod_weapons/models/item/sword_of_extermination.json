@@ -1,0 +1,7 @@
+{
+  "parent": "servermod_weapons:item/sword_of_extermination_custom",
+  "textures": {
+    "0": "servermod_weapons:item/sword_of_extermination_blade",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

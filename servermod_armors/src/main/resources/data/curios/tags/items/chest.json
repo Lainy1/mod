@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "servermod_armors:epsilonballoon",
+    "servermod_armors:epsilonarmor",
+    "servermod_armors:cakes_bandolier",
+    "servermod_armors:cakes_holstered_belt",
+    "servermod_armors:cakes_arrow_quiver",
+    "servermod_armors:cakes_wings",
+    "servermod_armors:cakes_cakeman_plushie",
+    "servermod_armors:cakes_sheathed_katana"
+  ]
+}

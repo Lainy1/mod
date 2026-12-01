@@ -1,0 +1,160 @@
+{
+  "step": {
+    "subtitle": "subtitles.celestisynth.step",
+    "sounds": [
+      "servermod_weapons:step"
+    ]
+  },
+  "hop": {
+    "subtitle": "subtitles.celestisynth.hop",
+    "sounds": [
+      "servermod_weapons:hop"
+    ]
+  },
+  "sword_swing": {
+    "subtitle": "subtitles.celestisynth.sword_swing",
+    "sounds": [
+      "servermod_weapons:sword_swing"
+    ]
+  },
+  "sword_swing_fire": {
+    "subtitle": "subtitles.celestisynth.sword_swing_fire",
+    "sounds": [
+      "servermod_weapons:sword_swing_fire"
+    ]
+  },
+  "air_swing": {
+    "subtitle": "subtitles.celestisynth.air_swing",
+    "sounds": [
+      "servermod_weapons:air_swing"
+    ]
+  },
+  "impact_hit": {
+    "subtitle": "subtitles.celestisynth.impact_hit",
+    "sounds": [
+      "servermod_weapons:impact_hit"
+    ]
+  },
+  "sword_clash": {
+    "subtitle": "subtitles.celestisynth.sword_clash",
+    "sounds": [
+      "servermod_weapons:sword_clash"
+    ]
+  },
+  "fire_shoot": {
+    "subtitle": "subtitles.celestisynth.fire_shoot",
+    "sounds": [
+      "servermod_weapons:fire_shoot"
+    ]
+  },
+  "wind_strike": {
+    "subtitle": "subtitles.celestisynth.wind_strike",
+    "sounds": [
+      "servermod_weapons:wind_strike"
+    ]
+  },
+  "whirlwind": {
+    "subtitle": "subtitles.celestisynth.whirlwind",
+    "sounds": [
+      "servermod_weapons:whirlwind"
+    ]
+  },
+  "loud_impact": {
+    "subtitle": "subtitles.celestisynth.loud_impact",
+    "sounds": [
+      "servermod_weapons:loud_impact"
+    ]
+  },
+  "bling": {
+    "subtitle": "subtitles.celestisynth.bling",
+    "sounds": [
+      "servermod_weapons:bling"
+    ]
+  },
+  "laser_shoot": {
+    "subtitle": "subtitles.celestisynth.laser_shoot",
+    "sounds": [
+      "servermod_weapons:rainfall_serenity_shoot-01",
+      "servermod_weapons:rainfall_serenity_shoot-02",
+      "servermod_weapons:rainfall_serenity_shoot-03",
+      "servermod_weapons:rainfall_serenity_shoot-04",
+      "servermod_weapons:rainfall_serenity_shoot-05",
+      "servermod_weapons:rainfall_serenity_shoot-06",
+      "servermod_weapons:rainfall_serenity_shoot-07",
+      "servermod_weapons:rainfall_serenity_shoot-08"
+    ]
+  },
+  "vanish": {
+    "subtitle": "subtitles.celestisynth.vanish",
+    "sounds": [
+      "servermod_weapons:vanish"
+    ]
+  },
+  "frozen_slash": {
+    "subtitle": "subtitles.celestisynth.frozen_slash",
+    "sounds": [
+      "servermod_weapons:frozen_slash"
+    ]
+  },
+  "ice_cast": {
+    "subtitle": "subtitles.celestisynth.ice_cast",
+    "sounds": [
+      "servermod_weapons:ice_cast"
+    ]
+  },
+  "ground_impact_water": {
+    "subtitle": "subtitles.celestisynth.ground_impact_water",
+    "sounds": [
+      "servermod_weapons:ground_impact_water"
+    ]
+  },
+  "slash_water": {
+    "subtitle": "subtitles.celestisynth.slash_water",
+    "sounds": [
+      "servermod_weapons:slash_water"
+    ]
+  },
+  "water_cast": {
+    "subtitle": "subtitles.celestisynth.water_cast",
+    "sounds": [
+      "servermod_weapons:water_cast"
+    ]
+  },
+  "bass_drop": {
+    "subtitle": "subtitles.celestisynth.bass_drop",
+    "sounds": [
+      "servermod_weapons:bass_drop"
+    ]
+  },
+  "bass_pulse": {
+    "subtitle": "subtitles.celestisynth.bass_pulse",
+    "sounds": [
+      "servermod_weapons:bass_pulse"
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.celestisynth.heartbeat",
+    "sounds": [
+      "servermod_weapons:heartbeat"
+    ]
+  },
+  "traverser_death": {
+    "subtitle": "subtitles.celestisynth.traverser_death",
+    "sounds": [
+      "servermod_weapons:traverser_death"
+    ]
+  },
+  "traverser_hurt": {
+    "subtitle": "subtitles.celestisynth.traverser_hurt",
+    "sounds": [
+      "servermod_weapons:traverser_hurt"
+    ]
+  },
+  "traverser_step": {
+    "subtitle": "subtitles.celestisynth.traverser_step",
+    "sounds": [
+      "servermod_weapons:traverser_step"
+    ]
+  }
+}
+

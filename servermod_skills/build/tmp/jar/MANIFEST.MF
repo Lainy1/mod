@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: servermod_skills
+Specification-Vendor: Lainy
+Specification-Version: 1
+Implementation-Title: servermod_skills
+Implementation-Version: 1.0.0
+Implementation-Vendor: Lainy
+Implementation-Timestamp: 2026-12-02T03:01:22+1000
+MixinConfigs: servermod_skills.mixins.json
+

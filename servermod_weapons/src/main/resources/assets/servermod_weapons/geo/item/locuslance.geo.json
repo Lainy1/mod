@@ -1,0 +1,45 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.babylon_locuslance",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1, 0],
+				"textures": {
+					"0": "servermod_weapons:item/locuslance"
+				}
+			},
+			"bones": [
+				{
+					"name": "weapon",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-0.25, -48, -0.25],
+							"size": [0.5, 46, 0.5],
+							"uv": [0, 0],
+							"texture": "#0"
+						},
+						{
+							"origin": [-1.5, -50, -1.5],
+							"size": [3, 4, 3],
+							"uv": [2, 0],
+							"texture": "#0"
+						},
+						{
+							"origin": [-0.75, 0, -0.75],
+							"size": [1.5, 3, 1.5],
+							"uv": [8, 0],
+							"texture": "#0"
+						}
+					]
+				}
+			]
+		}
+	]
+}

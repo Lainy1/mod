@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:item/meimei_axe_custom",
+  "textures": {
+    "0": "servermod_weapons:item/blazing_courage",
+    "1": "servermod_weapons:item/clear",
+    "particle": "servermod_weapons:item/icon_sword"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "servermod_weapons:custom/greataxeofgluttony",
+  "textures": {
+    "0": "servermod_weapons:item/greataxe_of_gluttony",
+    "particle": "servermod_weapons:item/weaponplaceholder"
+  }
+}
+

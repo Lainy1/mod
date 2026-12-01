@@ -1,0 +1,9 @@
+{
+  "parent": "servermod_weapons:custom/netherite_katana",
+  "textures": {
+    "0": "servermod_weapons:block/texture_katana",
+    "1": "servermod_weapons:block/texture_katana1",
+    "2": "servermod_weapons:block/texture_katana2",
+    "particle": "servermod_weapons:item/k"
+  }
+}

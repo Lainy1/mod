@@ -1,0 +1,12 @@
+{
+  "parent": "servermod_weapons:custom/dragon_slayer",
+  "textures": {
+    "0": "servermod_weapons:block/texture_dragsl",
+    "1": "servermod_weapons:block/texture_dragsl1",
+    "2": "servermod_weapons:block/texture_dragsl2",
+    "3": "servermod_weapons:block/texture_dragsl3",
+    "4": "servermod_weapons:block/texture_dragsl4",
+    "5": "servermod_weapons:block/texture_dragsl5",
+    "particle": "servermod_weapons:item/k"
+  }
+}
