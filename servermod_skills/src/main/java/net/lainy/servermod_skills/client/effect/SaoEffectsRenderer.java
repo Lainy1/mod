@@ -157,13 +157,13 @@ public final class SaoEffectsRenderer {
             secondaryHex = stance.dynamics().preMotionSecondaryHex();
         }
 
-        boolean isThrust = anim.animationId().startsWith("rapier_")
-                || "dagger_quick_thrust".equals(anim.animationId())
+        boolean isThrust = (anim.animationId().startsWith("rapier_") && !"rapier_folium".equals(anim.animationId()))
+                || "dagger_rapid_bite".equals(anim.animationId())
+                || "dual_crimson_splash".equals(anim.animationId())
                 || "thrust_linear".equals(anim.animationId())
                 || "vorpal_strike".equals(anim.animationId())
                 || "one_hand_vorpal_strike".equals(anim.animationId())
-                || "one_hand_rage_spike".equals(anim.animationId())
-                || "curved_viper_fang".equals(anim.animationId());
+                || "one_hand_rage_spike".equals(anim.animationId());
 
         renderBladePreMotionFlash(player, anim, sampled, partialTick, false, isThrust, heavy,
                 progress, primaryHex, secondaryHex, matrix, tesselator, buffer, camLeft, camUp);

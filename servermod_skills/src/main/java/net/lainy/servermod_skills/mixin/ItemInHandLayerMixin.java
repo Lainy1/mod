@@ -73,18 +73,19 @@ public abstract class ItemInHandLayerMixin {
 
             float mirror = (arm == HumanoidArm.LEFT && isMain) ? -1.0f : 1.0f;
 
-            // Для колющих фехтовальных приёмов Рапиры, Vorpal Strike, Viper Fang и Quick Thrust удерживаем укол остриём вперёд
+            // Для колющих фехтовальных приёмов Рапиры, Vorpal Strike, Rapid Bite и Crimson Splash удерживаем укол остриём вперёд
             if (isMain && activeAnim != null
-                    && (activeAnim.animationId().startsWith("rapier_")
-                            || "dagger_quick_thrust".equals(activeAnim.animationId())
+                    && ((activeAnim.animationId().startsWith("rapier_") && !"rapier_folium".equals(activeAnim.animationId()))
+                            || "dagger_rapid_bite".equals(activeAnim.animationId())
                             || "one_hand_vorpal_strike".equals(activeAnim.animationId())
                             || "vorpal_strike".equals(activeAnim.animationId())
+                            || "one_hand_rage_spike".equals(activeAnim.animationId())
                             || "thrust_linear".equals(activeAnim.animationId())
-                            || "curved_viper_fang".equals(activeAnim.animationId()))
+                            || "dual_crimson_splash".equals(activeAnim.animationId()))
                     && st != null) {
                 WeaponStanceRegistry.ItemTransform thrustItem = switch (activeAnim.animationId()) {
-                    case "dagger_quick_thrust" -> new WeaponStanceRegistry.ItemTransform(0.0f, 0.01f, -0.04f, -76f, 4f, 0f);
-                    case "one_hand_vorpal_strike", "vorpal_strike", "thrust_linear", "curved_viper_fang" ->
+                    case "dagger_rapid_bite" -> new WeaponStanceRegistry.ItemTransform(0.0f, 0.01f, -0.04f, -76f, 4f, 0f);
+                    case "one_hand_vorpal_strike", "vorpal_strike", "one_hand_rage_spike", "thrust_linear", "dual_crimson_splash" ->
                             new WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -76f, 4f, 0f);
                     default -> st.mainHandItem();
                 };

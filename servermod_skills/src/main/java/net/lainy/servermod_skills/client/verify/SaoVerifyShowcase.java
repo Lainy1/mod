@@ -246,7 +246,7 @@ public final class SaoVerifyShowcase {
         STEPS.add(new ShotStep(null, 24, () -> {}));
 
         STEPS.add(new ShotStep("13_skill_katana_flash_draw.png", 7, () ->
-                triggerSkill(mc, "servermod_weapons:katana", null, WeaponCategory.KATANA, "flash_draw", -20f)));
+                triggerSkill(mc, "servermod_weapons:katana", null, WeaponCategory.KATANA, "tsujikaze", -20f)));
         STEPS.add(new ShotStep(null, 18, () -> {}));
 
         STEPS.add(new ShotStep("14_skill_dual_premotion.png", 3, () ->
@@ -259,7 +259,7 @@ public final class SaoVerifyShowcase {
         STEPS.add(new ShotStep(null, 30, () -> {}));
 
         STEPS.add(new ShotStep("17_skill_cross_slash.png", 6, () ->
-                triggerSkill(mc, "servermod_weapons:elucidator", "servermod_weapons:dark_repulser", WeaponCategory.DUAL_BLADES, "cross_slash", 0f)));
+                triggerSkill(mc, "servermod_weapons:elucidator", "servermod_weapons:dark_repulser", WeaponCategory.DUAL_BLADES, "end_revolver", 0f)));
         STEPS.add(new ShotStep(null, 20, () -> {}));
 
         STEPS.add(new ShotStep("18_liberator_set_guard.png", 14, () -> {

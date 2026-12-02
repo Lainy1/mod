@@ -219,14 +219,14 @@ public final class PlayerBodyRenderHandler {
             }
         }
 
-        // Dedicated crisp linear needle-thrust presentation for Rapier thrusts, Quick Thrust, Viper Fang & Vorpal Strike skills in first-person
-        if ((anim.animationId().startsWith("rapier_") && !"rapier_pierce_fang".equals(anim.animationId()))
-                || "dagger_quick_thrust".equals(anim.animationId())
+        // Dedicated crisp linear needle-thrust presentation for Rapier thrusts, Rapid Bite, Crimson Splash & Vorpal Strike skills in first-person
+        if ((anim.animationId().startsWith("rapier_") && !"rapier_folium".equals(anim.animationId()))
+                || "dagger_rapid_bite".equals(anim.animationId())
+                || "dual_crimson_splash".equals(anim.animationId())
                 || "thrust_linear".equals(anim.animationId())
                 || "vorpal_strike".equals(anim.animationId())
                 || "one_hand_vorpal_strike".equals(anim.animationId())
-                || "one_hand_rage_spike".equals(anim.animationId())
-                || "curved_viper_fang".equals(anim.animationId())) {
+                || "one_hand_rage_spike".equals(anim.animationId())) {
             if (!isMain) {
                 return;
             }
@@ -241,9 +241,8 @@ public final class PlayerBodyRenderHandler {
         // Dedicated crisp horizontal-rising iaijutsu quick-draw for Katana skills in first-person
         if ("katana_draw".equals(anim.animationId())
                 || "katana_void".equals(anim.animationId())
-                || "katana_flash_draw".equals(anim.animationId())
-                || "katana_phantom_cut".equals(anim.animationId())
-                || "katana_void_edge".equals(anim.animationId())) {
+                || "katana_tsujikaze".equals(anim.animationId())
+                || "katana_iai".equals(anim.animationId())) {
             if (!isMain) {
                 return;
             }

@@ -102,17 +102,18 @@ public final class SwordTrailManager {
             HandKey key,
             float r, float g, float b
     ) {
-        boolean isThrust = (anim.animationId().startsWith("rapier_") && !"rapier_pierce_fang".equals(anim.animationId()))
-                || "dagger_quick_thrust".equals(anim.animationId())
+        boolean isThrust = (anim.animationId().startsWith("rapier_") && !"rapier_folium".equals(anim.animationId()))
+                || "dagger_rapid_bite".equals(anim.animationId())
+                || "dual_crimson_splash".equals(anim.animationId())
                 || "martial_flash_strike".equals(anim.animationId())
-                || "martial_palm_breaker".equals(anim.animationId())
+                || "martial_embracer".equals(anim.animationId())
                 || "thrust_linear".equals(anim.animationId())
                 || "vorpal_strike".equals(anim.animationId())
                 || "one_hand_vorpal_strike".equals(anim.animationId())
-                || "one_hand_rage_spike".equals(anim.animationId())
-                || "curved_viper_fang".equals(anim.animationId());
-        boolean kickingLeg = !offHand && ("martial_cyclone_kick".equals(anim.animationId())
-                || "martial_meteor_kick".equals(anim.animationId()));
+                || "one_hand_rage_spike".equals(anim.animationId());
+        boolean kickingLeg = !offHand && ("martial_suigetsu".equals(anim.animationId())
+                || "martial_moon_wheel".equals(anim.animationId())
+                || "martial_gengetsu".equals(anim.animationId()));
 
         float elapsedTicks = (player.level().getGameTime() - anim.startGameTick()) + partialTick;
         Deque<TrailStroke> strokes = ACTIVE_STROKES.computeIfAbsent(key, k -> new ArrayDeque<>());
@@ -152,7 +153,7 @@ public final class SwordTrailManager {
             }
             float subPartial = partialTick - (elapsedTicks - sampleElapsed);
             Vec3[] bladeSeg = computeWorldBladeSegment(
-                    player, subPose.pose(), subPose.blendWeight(), subPartial, offHand,
+                    player, subPose, anim, subPartial, offHand,
                     anim.bladeLength(), isThrust, kickingLeg
             );
             Vec3 base = bladeSeg[0];
@@ -208,12 +209,42 @@ public final class SwordTrailManager {
             boolean rapierThrust,
             boolean kickingLeg
     ) {
+        return computeWorldBladeSegment(player, null, null, pose, blendWeight, partialTick, offHand, bladeLength, rapierThrust, kickingLeg);
+    }
+
+    public static Vec3[] computeWorldBladeSegment(
+            AbstractClientPlayer player,
+            CharacterPose.SampledPose sampled,
+            PlayerAnimationManager.ActivePlayerAnim activeAnim,
+            float partialTick,
+            boolean offHand,
+            float bladeLength,
+            boolean rapierThrust,
+            boolean kickingLeg
+    ) {
+        return computeWorldBladeSegment(player, sampled, activeAnim, sampled.pose(), sampled.blendWeight(), partialTick, offHand, bladeLength, rapierThrust, kickingLeg);
+    }
+
+    private static Vec3[] computeWorldBladeSegment(
+            AbstractClientPlayer player,
+            CharacterPose.SampledPose sampled,
+            PlayerAnimationManager.ActivePlayerAnim activeAnimArg,
+            CharacterPose pose,
+            float blendWeight,
+            float partialTick,
+            boolean offHand,
+            float bladeLength,
+            boolean rapierThrust,
+            boolean kickingLeg
+    ) {
         double px = Mth.lerp(partialTick, player.xo, player.getX());
         double py = Mth.lerp(partialTick, player.yo, player.getY()) + pose.verticalLift() * blendWeight;
         double pz = Mth.lerp(partialTick, player.zo, player.getZ());
 
         float bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
-        PlayerAnimationManager.ActivePlayerAnim activeAnim = PlayerAnimationManager.getActiveAnim(player.getId());
+        PlayerAnimationManager.ActivePlayerAnim activeAnim = activeAnimArg != null
+                ? activeAnimArg
+                : PlayerAnimationManager.getActiveAnim(player.getId());
         boolean mirror = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT
                 && (activeAnim == null || !activeAnim.dualWielding());
         float rawSpin = mirror ? -pose.bodySpinDeg() : pose.bodySpinDeg();
@@ -241,37 +272,85 @@ public final class SwordTrailManager {
         float armY = (mirror ? -(offHand ? pose.leftArmY() : pose.rightArmY()) : (offHand ? pose.leftArmY() : pose.rightArmY())) * blendWeight;
         float armZ = (mirror ? -(offHand ? pose.leftArmZ() : pose.rightArmZ()) : (offHand ? pose.leftArmZ() : pose.rightArmZ())) * blendWeight;
 
+        // Include dynamic elbow flexion from PlayerSkillAnimRegistry.resolveExecutionBends
+        float elbowBendRad = 0.0f;
+        if (activeAnim != null) {
+            net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.LimbBends bends =
+                    net.lainy.servermod_skills.client.anim.PlayerSkillAnimRegistry.resolveExecutionBends(
+                            activeAnim.animationId(), activeAnim.stanceCategory());
+            float elbowDeg = offHand ? bends.leftElbowDeg() : bends.rightElbowDeg();
+            elbowBendRad = (float) Math.toRadians(elbowDeg) * blendWeight;
+        }
+        float armXEff = armX + elbowBendRad;
+
+        // Resolve active ItemTransform rotation matching ItemInHandLayerMixin
+        float itemRotXDeg = 0.0f;
+        float itemRotYDeg = 0.0f;
+        float itemRotZDeg = 0.0f;
+        if (!offHand && activeAnim != null) {
+            net.lainy.servermod_skills.weapon.WeaponCategory cat = activeAnim.stanceCategory() != null
+                    ? activeAnim.stanceCategory()
+                    : net.lainy.servermod_skills.weapon.WeaponCategory.resolveActiveCategory(player);
+            net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.WeaponStance st =
+                    cat != null ? net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.get(cat) : null;
+            if (rapierThrust && st != null) {
+                net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform thrustItem =
+                        switch (activeAnim.animationId()) {
+                            case "dagger_rapid_bite", "one_hand_vorpal_strike", "vorpal_strike",
+                                    "one_hand_rage_spike", "thrust_linear", "dual_crimson_splash" ->
+                                    new net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -76f, 4f, 0f);
+                            default -> st.mainHandItem();
+                        };
+                itemRotXDeg = thrustItem.rotXDeg();
+                itemRotYDeg = thrustItem.rotYDeg();
+                itemRotZDeg = thrustItem.rotZDeg();
+            }
+        }
+
+        // Exact handheld blade direction in hand-local space:
+        // theta = 10° - itemRotXDeg (0° = forward -Z, -90° = up -Y, +90° = down +Y)
+        float thetaBase = (float) Math.toRadians(10.0f - itemRotXDeg);
+        float[] bladeDir = rotateXYZ(
+                0.0f,
+                Mth.sin(thetaBase),
+                -Mth.cos(thetaBase),
+                0.0f,
+                (float) Math.toRadians(-itemRotYDeg * (useLeftPose ? -1f : 1f)),
+                (float) Math.toRadians(-itemRotZDeg * (useLeftPose ? -1f : 1f))
+        );
+
+        float hiltY = 0.58f;
+        float hiltZ = -0.06f;
+        float[] hiltArm = rotateXYZ(0.0f, hiltY, hiltZ, armXEff, armY, armZ);
+        float[] tipArm = rotateXYZ(
+                bladeDir[0] * bladeLength,
+                hiltY + bladeDir[1] * bladeLength,
+                hiltZ + bladeDir[2] * bladeLength,
+                armXEff, armY, armZ
+        );
+
         // Shoulder pivot in Minecraft model coordinates (+X = player left, +Y = down from 1.501, -Z = forward)
         float shoulderX = useLeftPose ? 0.34f : -0.34f;
         float bodyXRad = pose.bodyX() * blendWeight;
+        float bodyYRad = (mirror ? -pose.bodyY() : pose.bodyY()) * blendWeight;
         float shoulderY = 0.14f + 0.61f * (1.0f - Mth.cos(bodyXRad));
         float shoulderZ = -0.61f * Mth.sin(bodyXRad);
 
-        // Apply subtle torso twist to shoulder position
-        float bodyYRad = (mirror ? -pose.bodyY() : pose.bodyY()) * blendWeight;
         float cosBY = Mth.cos(bodyYRad);
         float sinBY = Mth.sin(bodyYRad);
         float twistedSX = shoulderX * cosBY + shoulderZ * sinBY;
         float twistedSZ = -shoulderX * sinBY + shoulderZ * cosBY;
 
-        // Hilt (guard) and blade tip in arm-local model space
-        float[] hiltArm;
-        float[] tipArm;
-        if (rapierThrust) {
-            // Rapier extends straight forward along the thrusting arm axis
-            hiltArm = rotateXYZ(0.0f, 0.56f, -0.06f, armX, armY, armZ);
-            tipArm = rotateXYZ(0.0f, 0.56f + bladeLength * 0.85f, -0.32f, armX, armY, armZ);
-        } else {
-            hiltArm = rotateXYZ(0.0f, 0.58f, -0.14f, armX, armY, armZ);
-            tipArm = rotateXYZ(0.0f, 0.72f, -0.14f - bladeLength, armX, armY, armZ);
-        }
+        // Rotate arm vectors by torso twist (bodyY) so blade trail follows torso rotation
+        float[] hiltBody = rotateXYZ(hiltArm[0], hiltArm[1], hiltArm[2], 0.0f, bodyYRad, 0.0f);
+        float[] tipBody = rotateXYZ(tipArm[0], tipArm[1], tipArm[2], 0.0f, bodyYRad, 0.0f);
 
         Vec3 worldBase = modelToWorld(
-                twistedSX + hiltArm[0], shoulderY + hiltArm[1], twistedSZ + hiltArm[2],
+                twistedSX + hiltBody[0], shoulderY + hiltBody[1], twistedSZ + hiltBody[2],
                 px, py, pz, totalYawRad, leanRad
         );
         Vec3 worldTip = modelToWorld(
-                twistedSX + tipArm[0], shoulderY + tipArm[1], twistedSZ + tipArm[2],
+                twistedSX + tipBody[0], shoulderY + tipBody[1], twistedSZ + tipBody[2],
                 px, py, pz, totalYawRad, leanRad
         );
         return new Vec3[]{worldBase, worldTip};

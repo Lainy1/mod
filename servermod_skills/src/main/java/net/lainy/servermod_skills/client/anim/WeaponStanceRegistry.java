@@ -565,18 +565,18 @@ public final class WeaponStanceRegistry {
     public static final CharacterPose DUAL_BLADES_CROSS_POSE = CharacterPose.degFull(
             -4, 0,
             10, 0, 0,
-            -78, -36, -18,
-            -78, 36, 18,
+            -74, -20, -10,
+            -74, 20, 10,
             18, 8, 4,
             -18, -4, -4,
             0, 0, 0.0f
     );
     public static final LimbBends DUAL_BLADES_CROSS_BENDS =
-            new LimbBends(8.0f, -38.0f, -38.0f, 18.0f, 22.0f);
+            new LimbBends(8.0f, -30.0f, -30.0f, 18.0f, 22.0f);
     public static final ItemTransform DUAL_BLADES_CROSS_MAIN_ITEM =
-            new ItemTransform(0.0f, -0.025f, -0.01f, -34f, -24f, 32f);
+            new ItemTransform(0.0f, -0.025f, -0.01f, -38f, -16f, 26f);
     public static final ItemTransform DUAL_BLADES_CROSS_OFF_ITEM =
-            new ItemTransform(0.0f, -0.025f, -0.01f, -34f, 24f, -32f);
+            new ItemTransform(0.0f, -0.025f, -0.01f, -38f, 16f, -26f);
 
     /** Поза вложения катаны в ножны (Noto). */
     public static final CharacterPose KATANA_NOTO_POSE = CharacterPose.degFull(

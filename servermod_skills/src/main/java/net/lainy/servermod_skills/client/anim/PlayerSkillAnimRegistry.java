@@ -504,11 +504,11 @@ public final class PlayerSkillAnimRegistry {
                     true, false, -10, 10
             );
 
-            // 5. Vorpal Strike (Стрижающий удар): рука согнута у правого плеча, лёгкий поворот корпуса вправо -> сверхбыстрый выпад с двойной дальностью и долгим откатом
+            // 5. Vorpal Strike (Стрижающий удар): рука согнута у правого плеча, лёгкий поворот корпуса вправо -> сверхбыстрый прямой выпад вперёд
             case "one_hand_vorpal_strike" -> new StrikeStep(
-                    CharacterPose.deg(2, 22, 8, 24, 0, -54, 16, 16, -34, 18, -18, -28, 6, 30, -6, -24, 6, -0.04f),
-                    CharacterPose.deg(0, -14, 24, -18, 0, -94, -12, 0, 44, -16, -32, -40, 6, 42, -6, 14, 26, 0.02f),
-                    true, false, -24, 14
+                    CharacterPose.deg(2, 16, 8, 18, 0, -52, 12, 12, -34, 18, -18, -28, 6, 30, -6, -12, 6, -0.04f),
+                    CharacterPose.deg(0, 4, 22, 4, 0, -86, -4, 0, 44, -16, -32, -40, 6, 42, -6, 0, 22, 0.02f),
+                    true, false, -12, 0
             );
 
             // 6. Sharp Nail (Острый коготь): 3 удара — диагональ снизу-слева вверх-вправо -> горизонталь слева направо -> диагональ сверху-слева вниз-вправо
@@ -565,13 +565,16 @@ public final class PlayerSkillAnimRegistry {
                 );
             }
 
+            // 9. Nova Ascension (en.namu.wiki): 10-hit top One-Handed Straight Sword combo!
+            case "one_hand_nova_ascension" -> buildSingleBladeComboStep(hitIdx, totalHits, isFinal);
+
             // === DUAL BLADES (Batch 1): STARBURST STREAM (16 HITS) ===
             case "dual_starburst_16" -> buildStarburstStreamStep(hitIdx, isFinal);
 
             // === DUAL BLADES (Batch 1): THE ECLIPSE (27 HITS, 5 WAVES) ===
             case "dual_eclipse_27" -> buildTheEclipseStep(hitIdx, isFinal);
 
-            // === DUAL BLADES (Batch 1): DOUBLE CIRCULAR (2-HIT TWIN HORIZONTAL SPIN) ===
+            // === DUAL BLADES: DOUBLE CIRCULAR (2-HIT TWIN DASH) ===
             case "dual_double_circular" -> {
                 if (hitIdx == 0) {
                     yield new StrikeStep(
@@ -587,36 +590,71 @@ public final class PlayerSkillAnimRegistry {
                 );
             }
 
-            // === ПАЧКА 9: ДВА КЛИНКА (оставшиеся 6 канонических навыков) ===
-            // 48. Cross Slash / X-Slash: широкий развод вверх -> одновременный скрещивающийся X-разрез двумя клинками
-            case "dual_cross_slash" -> new StrikeStep(
-                    CharacterPose.deg(-4, 0, 10, 0, 0, -112, -26, 28, -112, 26, -28, -28, 8, 28, -8, 0, 10, 0.04f),
-                    CharacterPose.deg(10, 0, 24, 0, 0, -32, 34, 46, -32, -34, -46, 34, 8, -32, -8, 0, 22, 0.04f),
+            // === DUAL BLADES (en.namu.wiki): remaining canonical skills ===
+            // End Revolver (2-hit AoE): swings both swords like windmills around user twice
+            case "dual_end_revolver" -> {
+                float spinStart = hitIdx * 360.0f;
+                float spinEnd = spinStart + 360.0f;
+                yield new StrikeStep(
+                        CharacterPose.deg(4, -24, 18, 28, 0, -24, 0, 84, -24, 0, -84, -28, 12, 28, -12, spinStart, 16, 0.06f),
+                        CharacterPose.deg(4, 24, 18, -28, 0, -24, 0, 82, -24, 0, -82, 28, 12, -28, -12, spinEnd, 18, 0.12f),
+                        true, true, spinStart, spinEnd
+                );
+            }
+
+            // Countless Spike (4-hit): swings both swords top-to-bottom 4 times
+            case "dual_countless_spike" -> new StrikeStep(
+                    CharacterPose.deg(-16, 0, -10, 0, 0, -162, -16, -22, -162, 16, 22, -28, 8, 28, -8, 0, -6, 0.12f),
+                    CharacterPose.deg(14, 0, 28, 0, 0, -18, -28, 34, -18, 28, -34, 34, 8, -32, -8, 0, 24, 0.0f),
                     true, true, 0, 0
             );
 
-            // 49. Nova Ascension: 6-ударное восходящее парное комбо с набором высоты
-            case "dual_nova_ascension" -> buildNovaAscensionStep(hitIdx, isFinal);
+            // Depth Impact (5-hit): 3 consecutive slashes + 2 consecutive stabs
+            case "dual_depth_impact" -> {
+                if (hitIdx < 3) {
+                    yield buildDualBladesFlurryStep(hitIdx, 5, false);
+                }
+                yield new StrikeStep(
+                        CharacterPose.deg(2, 18, 12, -20, 0, -48, 10, 12, -48, -10, -12, -26, 6, 26, -6, 0, 10, 0.0f),
+                        CharacterPose.deg(0, -12, 24, 16, 0, -92, 0, 6, -92, 0, -6, 36, 6, -34, -6, 0, 22, 0.04f),
+                        true, true, 0, 0
+                );
+            }
 
-            // 50. Sonic Blade: сверхскоростной выпад с отведёнными назад клинками -> вспышка парного X-среза
-            case "dual_sonic_blade" -> new StrikeStep(
-                    CharacterPose.deg(6, 0, 24, 0, 0, 38, -22, 34, 38, 22, -34, -34, 8, 36, -8, 0, 28, -0.06f),
-                    CharacterPose.deg(4, 0, 18, 0, 0, -76, -34, -22, -76, 34, 22, 34, 8, -34, -8, 0, 22, 0.04f),
-                    true, true, 0, 0
-            );
+            // Locus Hexadra (7-hit): alternating hexagonal pattern
+            case "dual_locus_hexadra" -> buildDualBladesFlurryStep(hitIdx, 7, isFinal);
 
-            // 51. Tempest Dance: 8-ударный непрерывный вихревой танец с вращением 360°/720°
-            case "dual_tempest_dance" -> buildTempestDanceStep(hitIdx, isFinal);
+            // Crimson Splash (8-hit): purely stabbing motions with both swords
+            case "dual_crimson_splash" -> {
+                boolean right = (hitIdx % 2 == 0);
+                if (isFinal) {
+                    yield new StrikeStep(
+                            CharacterPose.deg(4, 0, 14, 0, 0, -48, 10, 12, -48, -10, -12, -28, 6, 28, -6, 0, 12, 0.0f),
+                            CharacterPose.deg(2, 0, 26, 0, 0, -92, 0, 6, -92, 0, -6, 40, 6, -38, -6, 0, 24, 0.04f),
+                            true, true, 0, 0
+                    );
+                }
+                yield right
+                        ? new StrikeStep(
+                                CharacterPose.deg(0, 20, 12, -22, 0, -46, 12, 14, -36, -12, -16, -24, 6, 24, -6, 12, 10, 0.0f),
+                                CharacterPose.deg(0, -14, 18, 18, 0, -94, 0, 8, -44, -12, -20, 30, 6, -30, -6, -12, 16, 0.02f),
+                                true, false, 12, -12)
+                        : new StrikeStep(
+                                CharacterPose.deg(0, -20, 12, 22, 0, -36, 12, 16, -46, -12, -14, 24, 6, -24, -6, -12, 10, 0.0f),
+                                CharacterPose.deg(0, 14, 18, -18, 0, -44, 12, 20, -94, 0, -8, -30, 6, 30, -6, 12, 16, 0.02f),
+                                false, true, -12, 12);
+            }
 
-            // 52. Soul Divider: синхронный тяжёлый замах двумя клинками -> сокрушающий раскол
-            case "dual_soul_divider" -> new StrikeStep(
-                    CharacterPose.deg(-20, 0, -12, 0, 0, -172, -16, -20, -172, 16, 20, -32, 10, 32, -10, 0, -8, 0.28f),
-                    CharacterPose.deg(18, 0, 34, 0, 0, -18, -32, 36, -18, 32, -36, 40, 10, -38, -10, 0, 26, -0.04f),
-                    true, true, 0, 0
-            );
-
-            // 53. Final Burst: 4-ударная финальная серия, высвобождающая весь импульс комбо
-            case "dual_final_burst" -> buildFinalBurstStep(hitIdx, isFinal);
+            // Inferno Raid (9-hit): one sword up, one down, spinning 3 times like a windmill
+            case "dual_inferno_raid" -> {
+                float spinStart = hitIdx * 120.0f;
+                float spinEnd = spinStart + 120.0f;
+                yield new StrikeStep(
+                        CharacterPose.deg(2, -24, 18, 28, 0, -148, -16, -18, 24, 16, -24, -28, 10, 28, -10, spinStart, 16, 0.08f),
+                        CharacterPose.deg(2, 24, 18, -28, 0, -142, -16, -22, 20, 16, -28, 28, 10, -28, -10, spinEnd, 18, 0.14f),
+                        true, true, spinStart, spinEnd
+                );
+            }
 
             // === ONE-HANDED SINGLE DIAGONAL SLASH (Slant, Rage Spike, Vorpal Strike, Sonic Charge) ===
             case "slash_single" -> new StrikeStep(
@@ -720,193 +758,204 @@ public final class PlayerSkillAnimRegistry {
             // === 7/8/10-HIT HIGH-TIER COMBOS (Deadly Sins, Howling Octave, Nova Ascension) ===
             case "slash_combo_7", "slash_combo_8", "slash_combo_10" -> buildSingleBladeComboStep(hitIdx, totalHits, isFinal);
 
-            // === ПАЧКА 2: ИЗОГНУТЫЙ МЕЧ (5 канонических навыков Кляйна) ===
-            // 9. Meteor Break (Похититель): низкая стойка с клинком у плеча -> скоростной горизонтальный прыжок-разруб в полёте
-            case "curved_meteor_break" -> new StrikeStep(
+            // === ПАЧКА 2: ИЗОГНУТЫЙ МЕЧ (en.namu.wiki: Reaver, Fell Crescent, Slashing Ray, Treble Scythe) ===
+            // Reaver: низкая стойка с клинком у плеча -> скоростной горизонтальный прыжок-разруб в полёте
+            case "curved_reaver" -> new StrikeStep(
                     CharacterPose.deg(8, -20, 22, 28, -4, -138, -18, -28, -44, 22, -16, -36, 10, 36, -10, -40, 18, -0.10f),
                     CharacterPose.deg(4, 24, 24, -34, 6, -22, 0, 78, 48, -24, -28, 36, 8, -32, -8, 44, 28, 0.22f),
                     true, false, -40, 44
             );
 
-            // 10. Crescent Slash (Падение полумесяца): низкий выпад с клинком за спиной -> рывок на 4 м -> восходяще-наклонный полумесячный срез
-            case "curved_crescent_slash" -> new StrikeStep(
+            // Fell Crescent: клинок за спиной -> рывок 4 м за 0.4 с -> наклонный полумесячный срез
+            case "curved_fell_crescent" -> new StrikeStep(
                     CharacterPose.deg(6, -18, 22, 26, 0, 28, 26, 22, -46, 24, -16, -34, 10, 34, -10, -34, 22, -0.12f),
                     CharacterPose.deg(-8, 24, 14, -32, -6, -142, -22, -32, 38, -22, -26, 34, 10, -34, -10, 38, 16, 0.04f),
                     true, false, -34, 38
             );
 
-            // 11. Whirling Edge: круговой вихревой разворот на 360° с клинком в горизонтальной плоскости замаха
-            case "curved_whirling_edge" -> new StrikeStep(
-                    CharacterPose.deg(4, -24, 16, 28, -4, -18, 0, 82, -46, 28, -20, -30, 10, 30, -10, -36, 16, -0.04f),
-                    CharacterPose.deg(4, 24, 18, -32, 4, -20, 0, 80, 38, -26, -28, 30, 10, -30, -10, 360, 18, 0.06f),
-                    true, false, -36, 360
+            // Slashing Ray: высокоуровневый вертикальный срез, прочерчивающий вертикальную линию
+            case "curved_slashing_ray" -> new StrikeStep(
+                    CharacterPose.deg(-12, 6, -6, 14, 0, -156, -8, 10, -44, 22, -14, 24, 8, -24, -8, -10, -4, 0.08f),
+                    CharacterPose.deg(16, -6, 30, -10, 0, -8, 4, -4, 40, -18, -22, -34, 8, 34, -8, 6, 24, 0.0f),
+                    true, false, -10, 6
             );
 
-            // 12. Viper Fang: собранный низкий присед гадюки -> внезапный хлесткий выпад-укол вперёд
-            case "curved_viper_fang" -> new StrikeStep(
-                    CharacterPose.deg(6, 18, 22, 24, 0, -48, 14, 16, -34, 22, -20, -34, 8, 34, -8, -22, 18, -0.10f),
-                    CharacterPose.deg(0, -14, 26, -18, 0, -92, -10, 0, 44, -20, -32, -38, 8, 40, -8, 14, 26, 0.04f),
-                    true, false, -22, 14
-            );
-
-            // 13. Crimson Arc: 2-ударная серия — восходящий сметающий полумесяц снизу-слева вверх-вправо -> резкий рубящий финал
-            case "curved_crimson_arc" -> {
+            // Treble Scythe (3-hit): горизонтальный срез L->R, затем 2 вращения волчком с горизонтальными ударами
+            case "curved_treble_scythe" -> {
                 if (hitIdx == 0) {
                     yield new StrikeStep(
-                            CharacterPose.deg(14, -24, 24, -28, 6, -22, -42, 50, -30, 20, -18, -34, 8, 32, -8, 30, 18, -0.10f),
-                            CharacterPose.deg(-16, 26, -6, 30, -6, -150, -24, -34, 36, -22, -26, 28, 6, -30, -6, -32, 6, 0.22f),
-                            true, false, 30, -32
+                            CharacterPose.deg(4, 24, 16, -28, 0, -24, 0, 80, -44, 24, -18, -28, 10, 28, -10, 36, 14, -0.06f),
+                            CharacterPose.deg(4, -24, 18, 32, 0, -20, 0, 82, 38, -24, -26, 28, 10, -28, -10, -36, 16, -0.04f),
+                            true, false, 36, -36
                     );
                 }
+                float spinStart = (hitIdx - 1) * 360.0f;
+                float spinEnd = spinStart + 360.0f;
                 yield new StrikeStep(
-                        CharacterPose.deg(-14, 26, -4, 30, -6, -150, -24, -34, -42, 24, -18, 24, 6, -26, -6, -32, 6, 0.20f),
-                        CharacterPose.deg(16, -28, 28, -36, 8, -28, -46, 54, 42, -26, -30, -34, 8, 34, -8, 36, 26, 0.0f),
-                        true, false, -32, 36
+                        CharacterPose.deg(4, -24, 16, 28, -4, -18, 0, 82, -46, 28, -20, -30, 10, 30, -10, spinStart, 16, -0.04f),
+                        CharacterPose.deg(4, 24, 18, -32, 4, -20, 0, 80, 38, -26, -28, 30, 10, -30, -10, spinEnd, 18, 0.06f),
+                        true, false, spinStart, spinEnd
                 );
             }
 
-            // === ПАЧКА 3: ДВУРУЧНАЯ БОЕВАЯ СЕКИРА (5 канонических навыков Эгиля) ===
-            // 14. Avalanche: высокий подъём тяжёлой секиры -> костоломное обрушивание вниз
-            case "axe_avalanche" -> new StrikeStep(
-                    CharacterPose.deg(-18, 0, -12, -10, 0, -176, 14, 10, -168, -18, -10, -28, 8, 24, -8, -10, -8, 0.24f),
-                    CharacterPose.deg(18, 0, 26, 10, 0, -10, 22, -12, -14, -22, 12, 36, 10, -34, -10, 10, 22, -0.02f),
-                    true, false, -10, 10
+            // === ПАЧКА 3: ДВУРУЧНАЯ БОЕВАЯ СЕКИРА (en.namu.wiki: Volcano, Whirlwind, Fierce Shock, Rockfang, Rising Cross) ===
+            // Volcano: мощный восходящий диагональный удар снизу-справа вверх-влево (подбрасывает цель)
+            case "axe_volcano" -> new StrikeStep(
+                    CharacterPose.deg(14, -22, 24, 28, 6, 36, -20, 20, 30, 18, -12, -32, 10, 30, -10, -26, 18, -0.10f),
+                    CharacterPose.deg(-20, 20, -10, -26, -6, -168, 16, -16, -160, -18, 14, 30, 10, -30, -10, 24, -6, 0.24f),
+                    true, false, -26, 24
             );
 
-            // 15. Earthquake: глубокий замах над головой -> мощнейший удар в землю с ударными волнами
-            case "axe_earthquake" -> new StrikeStep(
-                    CharacterPose.deg(-22, 0, -16, 0, 0, -178, 12, 12, -172, -14, -12, -32, 10, 28, -10, 0, -12, 0.34f),
-                    CharacterPose.deg(22, 0, 34, 0, 0, -6, 18, -10, -10, -18, 10, 42, 12, -38, -12, 0, 30, -0.10f),
-                    true, false, 0, 0
-            );
-
-            // 16. Whirlwind Cleave (Смерч): широкий вихревой разворот на 360° с плотным двуручным хватом и сотрясением земли
-            case "axe_whirlwind_cleave" -> new StrikeStep(
+            // Whirlwind (зелёное свечение): вертикальный подъём -> 360° размашистое вращение
+            case "axe_whirlwind" -> new StrikeStep(
                     CharacterPose.deg(4, -20, 16, 24, 0, -24, 0, 82, -52, 42, 48, -28, 10, 28, -10, -36, 12, 0.02f),
                     CharacterPose.deg(6, 20, 18, -22, 0, -22, 0, 82, -50, 42, 48, 28, 10, -28, -10, 360, 16, 0.08f),
                     true, false, -36, 360
             );
 
-            // 17. Shatter Impact: компактный силовой оттяг назад -> мощное сокрушающее пробивание вперёд
-            case "axe_shatter_impact" -> new StrikeStep(
-                    CharacterPose.deg(4, 16, 12, 28, 0, -40, -18, 12, -46, 28, 10, -28, 8, 28, -8, -26, 10, -0.04f),
-                    CharacterPose.deg(8, -16, 26, -24, 0, -90, -22, -8, -86, 26, 10, 36, 8, -34, -8, 20, 24, 0.02f),
-                    true, false, -26, 20
+            // Fierce Shock: хват как бейсбольная бита, присед на колено -> прыжок и вертикальный удар вниз
+            case "axe_fierce_shock" -> new StrikeStep(
+                    CharacterPose.deg(8, -26, 22, 32, 0, -138, 14, 18, -130, -16, -14, -38, 10, 38, -10, -28, 18, -0.14f),
+                    CharacterPose.deg(18, 8, 28, -10, 0, -10, 20, -12, -14, -20, 12, 36, 10, -34, -10, 12, 24, 0.16f),
+                    true, false, -28, 12
             );
 
-            // 18. Iron Breaker: размеренный высокий замах -> сокрушительный диагональный удар для пролома защиты
-            case "axe_iron_breaker" -> new StrikeStep(
-                    CharacterPose.deg(-18, -14, -10, 24, 0, -172, -16, 14, -158, 18, -10, -30, 8, 26, -8, -22, -8, 0.24f),
-                    CharacterPose.deg(18, 18, 30, -26, 6, -14, -22, -10, -18, 24, 14, 38, 10, -36, -10, 24, 26, -0.02f),
-                    true, false, -22, 24
-            );
-
-            // === ПАЧКА 4: ДВУРУЧНЫЙ МЕЧ (5 канонических навыков) ===
-            // 19. Titan's Hand: широкий отвод назад-вправо с плотным двуручным хватом -> могучий размашистый горизонтальный разруб
-            case "greatsword_titans_hand" -> new StrikeStep(
-                    CharacterPose.deg(2, -32, 14, 34, 0, -24, 0, 82, -52, 42, 48, -30, 10, 28, -10, -54, 14, -0.02f),
-                    CharacterPose.deg(2, 34, 20, -36, 0, -24, 0, 78, -50, 40, 48, 32, 10, -30, -10, 58, 20, 0.02f),
-                    true, false, -54, 58
-            );
-
-            // 20. Guillotine (Лавина): верхняя стойка дзёдан с согнутыми коленями и лёгким оттягом назад -> казнящий вертикальный разруб прямо вниз
-            case "greatsword_guillotine" -> new StrikeStep(
-                    CharacterPose.deg(-16, 0, -10, 10, 0, -176, -14, 10, -170, 20, -10, 24, 8, -26, -8, -8, -6, -0.10f),
-                    CharacterPose.deg(18, 0, 30, -8, 0, -8, -18, -12, -12, 22, 12, 36, 8, -34, -8, 8, 24, -0.04f),
-                    true, false, -8, 8
-            );
-
-            // 21. Earthshaker: высокий подъём -> мощнейший удар вниз в точку цели с ударной волной
-            case "greatsword_earthshaker" -> new StrikeStep(
-                    CharacterPose.deg(-22, 0, -16, 0, 0, -178, 12, 12, -172, -16, -12, -32, 10, 28, -10, 0, -12, 0.34f),
-                    CharacterPose.deg(22, 0, 34, 0, 0, -6, 20, -10, -10, -20, 10, 42, 12, -38, -12, 0, 30, -0.10f),
+            // Rockfang: опускает секиру, поднимает обеими руками и вбивает вертикально в пол с ударной волной
+            case "axe_rockfang" -> new StrikeStep(
+                    CharacterPose.deg(-22, 0, -16, 0, 0, -178, 12, 12, -172, -14, -12, -32, 10, 28, -10, 0, -12, 0.34f),
+                    CharacterPose.deg(22, 0, 34, 0, 0, -6, 18, -10, -10, -18, 10, 42, 12, -38, -12, 0, 30, -0.10f),
                     true, false, 0, 0
             );
 
-            // 22. Tempest Edge (Циклон): двуручный хват справа от пояса -> вращающийся 360° восходящий диагональный удар справа-снизу вверх-влево -> низкий выпад клинком вперёд
-            case "greatsword_tempest_edge" -> new StrikeStep(
+            // Rising Cross (2-hit): низкий хват -> срез снизу-справа вверх-влево -> срез снизу-слева вверх-вправо
+            case "axe_rising_cross" -> {
+                if (hitIdx == 0) {
+                    yield new StrikeStep(
+                            CharacterPose.deg(14, -22, 22, 28, 6, 34, -18, 22, 28, 16, -14, -32, 10, 30, -10, -24, 16, -0.08f),
+                            CharacterPose.deg(-18, 20, -8, -26, -6, -162, 16, -16, -156, -18, 14, 28, 10, -28, -10, 22, -4, 0.14f),
+                            true, false, -24, 22
+                    );
+                }
+                yield new StrikeStep(
+                        CharacterPose.deg(14, 22, 22, -28, -6, 34, 18, -22, 28, -16, 14, 32, 10, -30, -10, 24, 16, -0.08f),
+                        CharacterPose.deg(-18, -20, -8, 26, 6, -162, -16, 16, -156, 18, -14, -28, 10, 28, -10, -22, -4, 0.18f),
+                        true, false, 24, -22
+                );
+            }
+
+            // === ПАЧКА 4: ДВУРУЧНЫЙ МЕЧ (en.namu.wiki: Cascade, Back Rush, Cyclone, Avalanche, Brutal Fang) ===
+            // Cascade: высокий подъём двуручного меча над головой -> мощный вертикальный удар вниз
+            case "greatsword_cascade" -> new StrikeStep(
+                    CharacterPose.deg(-22, 0, -16, 0, 0, -178, 12, 12, -172, -16, -12, -32, 10, 28, -10, 0, -12, 0.30f),
+                    CharacterPose.deg(22, 0, 34, 0, 0, -6, 20, -10, -10, -20, 10, 42, 12, -38, -12, 0, 30, -0.08f),
+                    true, false, 0, 0
+            );
+
+            // Back Rush: контратака с разворотом корпуса
+            case "greatsword_back_rush" -> new StrikeStep(
+                    CharacterPose.deg(16, -20, 28, -28, 6, 42, -18, 16, 36, 16, -12, -34, 8, 32, -8, -26, 20, -0.10f),
+                    CharacterPose.deg(-22, 18, -14, 24, -6, -174, 16, -14, -168, -18, 12, 30, 8, -32, -8, 22, -10, 0.30f),
+                    true, false, -26, 22
+            );
+
+            // Cyclone: двуручное вращение на 360° с широким AoE-разрубом
+            case "greatsword_cyclone" -> new StrikeStep(
                     CharacterPose.deg(8, -24, 18, 32, -4, -14, -28, 36, -38, 46, 20, -30, 10, 30, -10, -36, 14, -0.08f),
                     CharacterPose.deg(4, 18, 22, -24, 4, -104, -14, -18, -100, 26, 16, 40, 10, -40, -10, 360, 26, -0.06f),
                     true, false, -36, 360
             );
 
-            // 23. Dragon Fang: 2-ударная серия — яростный восходящий разгон снизу вверх -> тяжёлый рубящий финал
-            case "greatsword_dragon_fang" -> {
-                if (hitIdx == 0) {
-                    yield new StrikeStep(
-                            CharacterPose.deg(18, -22, 28, -30, 6, 42, -20, 18, 34, 16, -12, -34, 8, 32, -8, -26, 20, -0.10f),
-                            CharacterPose.deg(-22, 20, -12, 26, -6, -172, 18, -16, -166, -18, 14, 30, 8, -32, -8, 24, -8, 0.30f),
-                            true, false, -26, 24
-                    );
-                }
-                yield new StrikeStep(
-                        CharacterPose.deg(-20, 18, -10, 22, -6, -174, 18, -14, -168, -18, 12, 26, 8, -28, -8, 24, -6, 0.26f),
-                        CharacterPose.deg(18, -24, 32, -28, 8, -10, -34, 28, -14, 24, -16, -34, 10, 34, -10, -26, 26, -0.02f),
-                        true, false, 24, -26
-                );
-            }
+            // Avalanche: прыжок и вращение вперёд сокрушающим вертикальным ударом сверху вниз
+            case "greatsword_avalanche" -> new StrikeStep(
+                    CharacterPose.deg(-16, 0, -10, 10, 0, -176, -14, 10, -170, 20, -10, 24, 8, -26, -8, -8, -6, 0.28f),
+                    CharacterPose.deg(18, 0, 30, -8, 0, -8, -18, -12, -12, 22, 12, 36, 8, -34, -8, 8, 24, -0.04f),
+                    true, false, -8, 8
+            );
 
-            // === ПАЧКА 5: РАПИРА (6 канонических навыков Асуны) ===
-            // 24. Linear (Прямой выпад): рапира перед торсом -> молниеносный прямой выпад вперёд
+            // Brutal Fang (4-hit): диагональ -> снизу-справа вверх-влево -> 2 горизонтальных удара R->L
+            case "greatsword_brutal_fang" -> switch (hitIdx % 4) {
+                case 0 -> new StrikeStep(
+                        CharacterPose.deg(-14, -24, -6, 28, -4, -158, -18, -24, -152, 18, 18, -30, 10, 30, -10, -32, 4, 0.08f),
+                        CharacterPose.deg(14, 24, 24, -30, 6, -18, -30, 34, -20, 22, -28, 32, 10, -30, -10, 32, 20, 0.0f),
+                        true, false, -32, 32
+                );
+                case 1 -> new StrikeStep(
+                        CharacterPose.deg(18, -22, 28, -30, 6, 42, -20, 18, 34, 16, -12, -34, 8, 32, -8, -26, 20, -0.10f),
+                        CharacterPose.deg(-22, 20, -12, 26, -6, -172, 18, -16, -166, -18, 14, 30, 8, -32, -8, 24, -8, 0.26f),
+                        true, false, -26, 24
+                );
+                default -> new StrikeStep(
+                        CharacterPose.deg(2, -32, 14, 34, 0, -24, 0, 82, -52, 42, 48, -30, 10, 28, -10, -54, 14, -0.02f),
+                        CharacterPose.deg(2, 34, 20, -36, 0, -24, 0, 78, -50, 40, 48, 32, 10, -30, -10, 58, 20, 0.02f),
+                        true, false, -54, 58
+                );
+            };
+
+            // === ПАЧКА 5: РАПИРА (en.namu.wiki: Linear, Oblique, Quadruple Pain, Folium, Flashing Penetrator, Crucifixion, Star Splash) ===
+            // Linear: рапира перед торсом -> молниеносный прямой выпад вперёд
             case "rapier_linear" -> new StrikeStep(
                     CharacterPose.deg(-1, 18, 4, -40, 0, -54, 4, 6, 30, -4, -22, -18, 4, 20, -30, 0, 6, 0.0f),
                     CharacterPose.deg(-1, 12, 12, -38, 0, -90, 0, 8, 38, -8, -32, -34, 4, 32, -32, 6, 14, 0.02f),
                     true, false, 0, 6
             );
 
-            // 25. Quadruple Pain (Четырёхкратная боль): 4 быстрых точных укола крестом в уязвимые точки
+            // Oblique: более узкий и мощный нижний выпад с вложением веса тела
+            case "rapier_oblique" -> new StrikeStep(
+                    CharacterPose.deg(-1, 18, 6, -40, 0, -58, 4, 6, 30, -4, -22, -20, 4, 18, -30, 0, 8, 0.08f),
+                    CharacterPose.deg(6, 14, 18, -38, 0, -76, 0, 8, 36, -6, -28, -34, 4, 32, -32, 6, 18, -0.06f),
+                    true, false, 0, 6
+            );
+
+            // Quadruple Pain: 4 быстрых точных укола крестом в уязвимые точки
             case "rapier_quadruple_pain" -> buildQuadruplePainStep(hitIdx, isFinal);
 
-            // 26. Flashing Penetrator (Молниеносный взрывной удар): низкий присед -> сверхскоростной прыжок-выпад со шлейфом кометы
+            // Folium: дуга от левого бедра вверх с петлёй на пике -> рубящий удар в нижнюю правую сторону (траектория «l»)
+            case "rapier_folium" -> new StrikeStep(
+                    CharacterPose.deg(-8, 18, 6, -24, -4, -134, -18, 22, 32, -4, -24, -24, 4, 24, -30, 24, 6, 0.04f),
+                    CharacterPose.deg(8, -20, 18, 32, 6, -22, 34, 48, 40, -10, -34, 34, 4, -34, -32, -28, 20, -0.04f),
+                    true, false, 24, -28
+            );
+
+            // Flashing Penetrator: низкий присед -> сверхскоростной прыжок-выпад со шлейфом кометы
             case "rapier_flashing_penetrator" -> new StrikeStep(
                     CharacterPose.deg(4, 18, 18, -42, 0, -44, 4, 8, 36, -6, -26, -34, 6, 38, -34, 0, 18, -0.14f),
                     CharacterPose.deg(-2, 10, 22, -36, 0, -90, 0, 8, 46, -10, -38, -44, 6, 44, -36, 6, 30, 0.16f),
                     true, false, 0, 6
             );
 
-            // 27. Star Splash (Звёздный всплеск): 3 укола в грудь -> 2 укола в ноги -> 2 удара сверху и снизу -> финал в грудь
+            // Crucifixion (6-hit): 3 вертикальных укола + 3 горизонтальных укола, образующих крест
+            case "rapier_crucifixion" -> {
+                float pitch = (hitIdx < 3) ? (-104f + hitIdx * 12f) : -90f;
+                float yaw = (hitIdx < 3) ? 8f : (-6f + (hitIdx - 3) * 14f);
+                float roll = (hitIdx < 3) ? 8f : (18f - (hitIdx - 3) * 10f);
+                float lunge = isFinal ? 18f : 12f;
+                yield new StrikeStep(
+                        CharacterPose.deg(0, 16, 6, -40, 0, -54, 4, 8, 30, -4, -24, -22, 4, 24, -30, 0, 8, 0.0f),
+                        CharacterPose.deg(-1, 12, lunge, -38, 0, pitch, yaw, roll, 36, -8, -32, -32, 4, 32, -32, 6, lunge, isFinal ? 0.04f : 0.01f),
+                        true, false, 0, 6
+                );
+            }
+
+            // Star Splash: 3 укола в грудь -> 2 укола в ноги -> 2 удара сверху и снизу -> финал в грудь
             case "rapier_star_splash" -> buildStarSplashStep(hitIdx, isFinal);
 
-            // 28. Needle Thrust: острый точечный укол из собранной фехтовальной стойки
-            case "rapier_needle_thrust" -> new StrikeStep(
-                    CharacterPose.deg(-1, 18, 3, -40, 0, -58, 4, 6, 30, -4, -22, -20, 4, 18, -30, 0, 5, 0.0f),
-                    CharacterPose.deg(-1, 14, 10, -38, 0, -90, 0, 8, 34, -6, -28, -30, 4, 28, -32, 6, 12, 0.01f),
-                    true, false, 0, 6
-            );
-
-            // 29. Pierce Fang (Фолиум): дуга от левого бедра вверх с петлёй на пике -> рубящий удар в нижнюю правую сторону (траектория «l»)
-            case "rapier_pierce_fang" -> new StrikeStep(
-                    CharacterPose.deg(-8, 18, 6, -24, -4, -134, -18, 22, 32, -4, -24, -24, 4, 24, -30, 24, 6, 0.04f),
-                    CharacterPose.deg(8, -20, 18, 32, 6, -22, 34, 48, 40, -10, -34, 34, 4, -34, -32, -28, 20, -0.04f),
-                    true, false, 24, -28
-            );
-
-            // === ПАЧКА 6: КИНЖАЛ (5 канонических навыков) ===
-            // 30. Quick Thrust: быстрый ближний укол от бедра/стойки с мгновенным выпадом
-            case "dagger_quick_thrust" -> new StrikeStep(
+            // === ПАЧКА 6: КИНЖАЛ (en.namu.wiki: Rapid Bite, Incision, Pad Edge, Rising Helix, Trend Edge) ===
+            // Rapid Bite: стремительный рывок-укол кинжалом вперёд
+            case "dagger_rapid_bite" -> new StrikeStep(
                     CharacterPose.degFull(2, 6, 12, 20, 0, -44, 12, 14, -48, 22, -10, -22, -4, 8, 24, 6, -8, -18, 10, -0.06f),
                     CharacterPose.degFull(0, -10, 20, -16, 0, -92, 0, 8, 36, -16, -22, -32, -4, 8, 34, 6, -8, 10, 18, 0.0f),
                     true, false, -18, 10
             );
 
-            // 31. Shadow Stitch: юркий боковой уход с быстрым резом и пригвождающим теневым уколом вниз
-            case "dagger_shadow_stitch" -> {
-                if (hitIdx == 0) {
-                    yield new StrikeStep(
-                            CharacterPose.degFull(4, -18, 14, 30, -8, -22, 0, 80, -52, 24, -14, -26, -6, 10, 28, 8, -10, -34, 12, -0.08f),
-                            CharacterPose.degFull(2, 18, 18, -32, 8, -24, 0, 74, 28, -22, -26, 28, 6, -10, -28, -6, 10, 32, 16, -0.04f),
-                            true, false, -34, 32
-                    );
-                }
-                yield new StrikeStep(
-                        CharacterPose.degFull(4, 14, 16, 18, 4, -48, 14, 14, -44, 18, -16, 22, 4, -8, -24, -4, 8, 16, 14, -0.06f),
-                        CharacterPose.degFull(8, -8, 28, -14, 0, -58, 0, 8, 38, -18, -24, -34, -4, 8, 36, 6, -8, 0, 24, -0.08f),
-                        true, false, 16, 0
-                );
-            }
+            // Incision: прыжок вверх с одновременным разворотом и рассечением цели перед собой
+            case "dagger_incision" -> new StrikeStep(
+                    CharacterPose.degFull(4, -24, 16, 32, -8, -18, 0, 82, -50, 26, -16, -32, -6, 10, 34, 8, -10, -36, 14, 0.24f),
+                    CharacterPose.degFull(2, 26, 18, -36, 8, -24, 0, 76, 38, -24, -28, 34, 8, -10, -32, -8, 10, 360, 22, 0.04f),
+                    true, false, -36, 360
+            );
 
-            // 32. Twin Fang: два стремительных перекрёстных укуса кинжалом (сверху-вниз -> снизу-вверх)
-            case "dagger_twin_fang" -> {
+            // Pad Edge (2-hit): два быстрых перекрёстных выпада кинжалом
+            case "dagger_pad_edge" -> {
                 if (hitIdx == 0) {
                     yield new StrikeStep(
                             CharacterPose.degFull(-4, -22, 12, 28, -6, -142, -26, -34, -44, 22, -16, -26, -6, 8, 26, 6, -8, -28, 10, -0.04f),
@@ -921,135 +970,134 @@ public final class PlayerSkillAnimRegistry {
                 );
             }
 
-            // 33. Flash Dagger: молниеносный рывок вперёд и ослепляющий близкий горизонтальный срез со вспышкой
-            case "dagger_flash_dagger" -> new StrikeStep(
-                    CharacterPose.degFull(4, -18, 20, 32, -6, -18, 0, 82, -50, 26, -16, -32, -6, 10, 34, 8, -10, -38, 16, -0.10f),
-                    CharacterPose.degFull(2, 26, 18, -38, 8, -24, 0, 76, 38, -24, -28, 34, 8, -10, -32, -8, 10, 46, 26, 0.04f),
-                    true, false, -38, 46
+            // Rising Helix: высокий прыжок со спиральным переворотом в воздухе и рубящим ударом вниз
+            case "dagger_rising_helix" -> new StrikeStep(
+                    CharacterPose.degFull(-16, -20, 14, 28, -12, -154, -22, -28, -44, 24, -18, -30, -6, 8, 30, 6, -8, -32, 8, 0.44f),
+                    CharacterPose.degFull(16, 24, 28, -32, 12, -18, -34, 42, 36, -22, -26, 34, 6, -8, -32, -6, 8, 360, 24, -0.04f),
+                    true, false, -32, 360
             );
 
-            // 34. Backstab Edge: быстрый фланговый шаг с заходом на 360° и острым ударом в уязвимую точку
-            case "dagger_backstab_edge" -> new StrikeStep(
-                    CharacterPose.degFull(4, -26, 16, 36, -10, -20, 0, 80, -48, 24, -18, -32, -8, 10, 34, 8, -10, -40, 14, -0.10f),
-                    CharacterPose.degFull(2, 24, 16, -36, 8, -24, 0, 78, 34, -28, -26, 32, 8, -10, -30, -8, 10, 360, 20, 0.06f),
-                    true, false, -40, 360
-            );
+            // Trend Edge (4-hit): укол со сближением -> обратный хват снизу-слева вверх-вправо -> спиральный прыжок вверх -> вертикальный удар вниз
+            case "dagger_trend_edge" -> switch (hitIdx % 4) {
+                case 0 -> new StrikeStep(
+                        CharacterPose.degFull(2, 6, 12, 20, 0, -44, 12, 14, -48, 22, -10, -22, -4, 8, 24, 6, -8, -18, 10, -0.06f),
+                        CharacterPose.degFull(0, -10, 20, -16, 0, -92, 0, 8, 36, -16, -22, -32, -4, 8, 34, 6, -8, 10, 18, 0.0f),
+                        true, false, -18, 10
+                );
+                case 1 -> new StrikeStep(
+                        CharacterPose.degFull(8, 20, 18, -28, 6, -24, -42, 50, -36, 18, -18, 26, 4, -8, -26, -4, 8, 30, 14, -0.06f),
+                        CharacterPose.degFull(-12, -22, -4, 30, -8, -148, -22, -30, 32, -20, -26, -28, -6, 8, 28, 6, -8, -28, -4, 0.12f),
+                        true, false, 30, -28
+                );
+                case 2 -> new StrikeStep(
+                        CharacterPose.degFull(4, -22, 16, 30, -6, -22, 0, 80, -48, 26, -16, -30, -6, 10, 32, 8, -10, -28, 14, 0.18f),
+                        CharacterPose.degFull(-14, 24, -4, -34, 6, -152, -22, -30, 34, -22, -26, 30, 8, -10, -30, -8, 10, 360, 4, 0.34f),
+                        true, false, -28, 360
+                );
+                default -> new StrikeStep(
+                        CharacterPose.degFull(-14, 0, -8, 12, 0, -158, -8, 10, -42, 22, -14, -26, -6, 8, 26, 6, -8, 360, -4, 0.28f),
+                        CharacterPose.degFull(16, 0, 30, -10, 0, -10, 6, -6, 40, -18, -22, 34, 6, -8, -32, -6, 8, 360, 24, -0.04f),
+                        true, false, 360, 360
+                );
+            };
 
-            // === ПАЧКА 7: БОЕВЫЕ ИСКУССТВА (5 канонических навыков) ===
-            // 35. Flash Strike (Сенда): самый быстрый приём БИ — прямой стремительный апперкот кулаком с разгибом корпуса вверх
+            // === ПАЧКА 7: БОЕВЫЕ ИСКУССТВА (en.namu.wiki: Flash Strike, Suigetsu, Moon Wheel, Gengetsu, Embracer) ===
+            // Flash Strike (Senda): самый быстрый приём БИ — прямой стремительный апперкот кулаком
             case "martial_flash_strike" -> new StrikeStep(
                     CharacterPose.degFull(6, 0, 12, 32, 0, 22, -14, 14, -66, 22, -10, -24, -6, 6, 26, -22, -6, -24, 10, -0.06f),
                     CharacterPose.degFull(-4, 6, 4, -28, 0, -124, 0, 8, -42, 18, -12, -30, -6, 6, 32, -24, -6, 22, 12, 0.06f),
                     true, false, -24, 22
             );
 
-            // 36. Rising Dragon: глубокий присед с подгибом коленей -> взрывной восходящий апперкот в небо
-            case "martial_rising_dragon" -> new StrikeStep(
-                    CharacterPose.degFull(10, -10, 28, 30, 8, 48, -18, 20, -56, 22, -12, -38, -6, 8, 38, -20, -8, -24, 20, -0.16f),
-                    CharacterPose.degFull(-22, 10, -14, -28, -8, -168, 18, -14, 32, -18, -22, 24, 4, -6, -26, -12, 6, 24, -10, 0.36f),
-                    true, false, -24, 24
-            );
-
-            // 37. Cyclone Kick (Суйгэцу): опора на левую ногу и широкий круговой удар ногой на 360° по дуге
-            case "martial_cyclone_kick" -> new StrikeStep(
+            // Suigetsu (Water Moon): горизонтальный вращающийся удар ногой на 360°
+            case "martial_suigetsu" -> new StrikeStep(
                     CharacterPose.degFull(2, -24, 8, 34, -10, -46, -20, 24, -58, 24, -24, -42, -8, 18, 12, -12, -6, -32, 4, 0.04f),
                     CharacterPose.degFull(0, 20, -8, -38, 16, -54, 34, 42, 28, -26, -42, -102, 24, 28, 14, -10, -8, 360, -12, 0.14f),
                     true, false, -32, 360
             );
 
-            // 38. Meteor Kick (Генгецу): высокий прыжок с прогибом назад -> сокрушительный удар ногой-полумесяцем сверху вниз
-            case "martial_meteor_kick" -> new StrikeStep(
+            // Moon Wheel: вращающийся назад удар ногой вертикально вверх
+            case "martial_moon_wheel" -> new StrikeStep(
+                    CharacterPose.degFull(10, -10, 24, 26, 6, 36, -18, 20, -56, 22, -12, -34, -6, 8, 36, -20, -8, -24, 18, -0.10f),
+                    CharacterPose.degFull(-20, 12, -14, -24, -6, -138, 20, -16, 32, -18, -22, -118, 8, 12, 26, -12, 6, 180, -10, 0.34f),
+                    true, false, -24, 180
+            );
+
+            // Gengetsu: сальто назад / удар ногой с разворотом назад
+            case "martial_gengetsu" -> new StrikeStep(
                     CharacterPose.degFull(-22, 0, -18, 16, 0, -124, -26, 34, -118, 26, -34, -118, -4, 10, 36, -12, -10, -16, -24, 0.52f),
                     CharacterPose.degFull(20, 10, 32, -18, 0, 38, 24, 28, 38, -24, -28, -42, 4, 6, 42, -10, -8, 16, 26, -0.10f),
                     true, false, -16, 16
             );
 
-            // 39. Palm Breaker (Пронзатель): выпрямленные пальцы, рука согнута в локте и отведена назад -> пронзающий удар рукой в грудь
-            case "martial_palm_breaker" -> new StrikeStep(
+            // Embracer: выпрямленные пальцы, рука согнута в локте и отведена назад -> пронзающий удар рукой в живот
+            case "martial_embracer" -> new StrikeStep(
                     CharacterPose.degFull(4, 12, 14, 36, 0, 24, -22, 18, -72, 18, -8, -28, -6, 10, 30, -20, -10, -30, 10, -0.08f),
                     CharacterPose.degFull(2, 6, 26, -34, 0, -96, 0, 8, -44, 18, -12, -38, -6, 8, 40, -18, -8, 28, 24, 0.02f),
                     true, false, -30, 28
             );
 
-            // === ПАЧКА 8: КАТАНА (5 канонических навыков) ===
-            // 40. Flash Draw / Iai Slash (Цуджиказе): низкая зарядка у левого бедра -> молниеносный восходящий диагональный срез снизу-слева вверх-вправо
-            case "katana_flash_draw" -> new StrikeStep(
-                    CharacterPose.degFull(8, 0, 18, -24, 0, -22, -42, 50, -34, 24, -10, 20, 6, 4, -24, -6, -4, 28, 16, -0.10f),
-                    CharacterPose.degFull(-8, 12, 6, 26, 0, -144, -22, -32, 30, -18, -24, 28, 6, 4, -28, -6, -4, -32, 10, 0.06f),
-                    true, false, 28, -32
+            // === ПАЧКА 8: КАТАНА (en.namu.wiki: Tsujikaze, Tsumujiguruma, Ukifune, Hiogi, Iai) ===
+            // Tsujikaze: низкая зарядка у левого бедра -> ослепительно быстрый выхват и диагональный срез спереди вверх-вправо
+            case "katana_tsujikaze" -> new StrikeStep(
+                    CharacterPose.degFull(8, -12, 18, 20, 0, -28, 32, 18, -34, 24, -10, 20, 6, 4, -24, -6, -4, 20, 14, -0.10f),
+                    CharacterPose.degFull(-4, 14, 10, -22, 0, -104, -26, -20, 30, -18, -24, 28, 6, 4, -28, -6, -4, -24, 10, 0.04f),
+                    true, false, 20, -24
             );
 
-            // 41. Crescent Moon (Цумуджигурума): присед -> высокий спиральный прыжок с вращением -> тяжёлый 360° AoE срез при приземлении
-            case "katana_crescent_moon" -> new StrikeStep(
+            // Tsumujiguruma: присед -> высокий прыжок с вращением -> тяжёлый 360° AoE срез при приземлении
+            case "katana_tsumujiguruma" -> new StrikeStep(
                     CharacterPose.degFull(6, -18, 18, 28, -4, -18, 0, 82, -48, 28, -20, -32, 6, 6, 32, -6, -6, -36, 14, 0.52f),
                     CharacterPose.degFull(4, 20, 22, -32, 4, -22, 0, 80, 36, -24, -28, 34, 6, 6, -32, -6, -6, 720, 20, -0.06f),
                     true, false, -36, 720
             );
 
-            // 42. Phantom Cut: сверхбыстрый выпад-разрез с мгновенным поворотом корпуса и остаточным шлейфом
-            case "katana_phantom_cut" -> new StrikeStep(
-                    CharacterPose.degFull(6, 18, 18, 28, 0, -22, 0, 80, -38, 22, -14, -30, 6, 4, 32, -6, -4, -44, 18, -0.08f),
-                    CharacterPose.degFull(-4, -20, 12, -34, 0, -26, 0, 76, 36, -16, -28, 34, 6, 4, -34, -6, -4, 46, 22, 0.04f),
-                    true, false, -44, 46
-            );
-
-            // 43. Gale Slash (Укифуне): катана высоко над головой -> диагональный удар слева направо, подбрасывающий цель
-            case "katana_gale_slash" -> new StrikeStep(
+            // Ukifune: катана высоко над головой -> диагональный удар L->R, подбрасывающий цель
+            case "katana_ukifune" -> new StrikeStep(
                     CharacterPose.degFull(-10, 20, -4, -24, -4, -150, 24, 34, -44, 24, -16, -28, 6, 6, 28, -6, -6, 30, 6, 0.08f),
                     CharacterPose.degFull(8, -22, 20, 30, 6, -26, 40, -48, 38, -24, -28, 34, 6, 6, -32, -6, -6, -36, 22, 0.02f),
                     true, false, 30, -36
             );
 
-            // 44. Void Edge (Зекку): тихий сфокусированный замах сверху-справа -> одиночный косой рассекающий удар
-            case "katana_void_edge" -> new StrikeStep(
+            // Hiogi (3-hit): сверхбыстрый удар снизу вверх -> удар сверху вниз -> финальный прямой выпад
+            case "katana_hiogi" -> switch (hitIdx % 3) {
+                case 0 -> new StrikeStep(
+                        CharacterPose.degFull(10, -20, 20, -24, 4, 28, -24, 26, -36, 22, -14, -28, 6, 4, 28, -6, -4, 24, 14, -0.04f),
+                        CharacterPose.degFull(-12, 22, -4, 26, -4, -152, -20, -28, 32, -18, -24, 28, 6, 4, -28, -6, -4, -26, 4, 0.06f),
+                        true, false, 24, -26
+                );
+                case 1 -> new StrikeStep(
+                        CharacterPose.degFull(-12, 22, -4, 26, -4, -154, -20, -28, -38, 22, -14, 26, 6, 4, -26, -6, -4, -26, 4, 0.06f),
+                        CharacterPose.degFull(12, -22, 22, -28, 4, -22, 34, -42, 36, -20, -26, -30, 6, 4, 30, -6, -4, 28, 20, -0.02f),
+                        true, false, -26, 28
+                );
+                default -> new StrikeStep(
+                        CharacterPose.degFull(4, 18, 16, 24, 0, -46, 12, 12, -36, 20, -14, -28, 6, 4, 28, -6, -4, -24, 14, -0.04f),
+                        CharacterPose.degFull(0, -14, 24, -20, 0, -92, -8, 0, 42, -18, -28, 34, 6, 4, -34, -6, -4, 18, 24, 0.04f),
+                        true, false, -24, 18
+                );
+            };
+
+            // Iai: высший приём иайдо — молниеносный выхват и рассечение из ножен
+            case "katana_iai" -> new StrikeStep(
                     CharacterPose.degFull(-6, -24, 10, 32, -4, -144, -26, -36, -38, 24, -14, -28, 6, 4, 30, -6, -4, -34, 8, -0.04f),
                     CharacterPose.degFull(10, 26, 20, -36, 6, -28, -46, 52, 34, -16, -28, 34, 6, 4, -32, -6, -4, 38, 22, 0.04f),
                     true, false, -34, 38
             );
 
-            // === CURVED SWORD SWEEPING REAP (Reaver, Fell Crescent) ===
+            // === CURVED SWORD SWEEPING REAP (Legacy fallback) ===
             case "curved_reap" -> new StrikeStep(
                     CharacterPose.deg(4, 24, 10, -24, 0, -82, -52, 62, -28, 22, -18, -24, 6, 22, -6, -28, 10, 0.0f),
                     CharacterPose.deg(-4, -24, 10, 26, 0, -94, 54, -58, 30, -20, -26, 26, 6, -24, -6, 32, 12, 0.06f),
                     true, false, -28, 32
             );
 
-            // === 360-DEGREE WHIRLWIND SPIN (Whirlwind, Cyclone) ===
-            case "axe_whirlwind" -> new StrikeStep(
-                    CharacterPose.deg(4, -18, 12, -20, 0, -92, -48, 76, -82, 40, -26, -24, 10, 24, -10, -35, 10, 0.04f),
-                    CharacterPose.deg(4, 16, 12, 18, 0, -88, 56, -68, -68, -28, -32, 24, 10, -24, -10, 360, 12, 0.14f),
-                    true, false, -35, 360
-            );
-
-            // === HEAVY GREATSWORD OVERHEAD SLAM (Avalanche) ===
+            // === HEAVY GREATSWORD OVERHEAD SLAM (Legacy fallback) ===
             case "greatsword_cleave" -> new StrikeStep(
                     CharacterPose.deg(-18, 0, -12, -8, 0, -174, 14, 8, -168, -20, -8, -26, 8, 22, -8, -8, -8, 0.24f),
                     CharacterPose.deg(16, 0, 22, 8, 0, -10, 22, -12, -14, -22, 12, 34, 8, -32, -8, 8, 18, 0.0f),
                     true, false, -8, 8
             );
-
-            // === GREATSWORD BACK RUSH (Low-to-High Rising Reverse Sweep) ===
-            case "greatsword_back_rush" -> new StrikeStep(
-                    CharacterPose.deg(16, -20, 28, -28, 6, 42, -18, 16, 36, 16, -12, -34, 8, 32, -8, -26, 20, -0.10f),
-                    CharacterPose.deg(-22, 18, -14, 24, -6, -174, 16, -14, -168, -18, 12, 30, 8, -32, -8, 22, -10, 0.30f),
-                    true, false, -26, 22
-            );
-
-            // === GREATSWORD CASCADE (2-Hit Wide Counter-Rotation Sweep) ===
-            case "greatsword_cascade" -> {
-                if (hitIdx == 0) {
-                    yield new StrikeStep(
-                            CharacterPose.deg(2, -44, 14, -52, 0, -90, -68, 72, -84, 34, -26, -28, 10, 26, -10, -52, 14, 0.02f),
-                            CharacterPose.deg(2, 48, 18, 56, 0, -86, 68, -68, -80, -34, 28, 30, 10, -28, -10, 56, 18, 0.06f),
-                            true, false, -52, 56
-                    );
-                }
-                yield new StrikeStep(
-                        CharacterPose.deg(2, 48, 18, 54, 0, -86, 68, -68, -80, -34, 28, 30, 10, -28, -10, 54, 16, 0.06f),
-                        CharacterPose.deg(-4, -52, 16, -58, 0, -92, -74, 78, -86, 38, -32, -32, 10, 30, -10, -58, 18, 0.12f),
-                        true, false, 54, -58
-                );
-            }
 
             // === RAPIER LINEAR / FLASHING PENETRATOR (Poised Asuna-style linear fencing lunge!) ===
             case "rapier_thrust" -> new StrikeStep(
@@ -1654,7 +1702,9 @@ public final class PlayerSkillAnimRegistry {
             @Nullable String animationId,
             @Nullable WeaponCategory category
     ) {
-        if ("martial_cyclone_kick".equals(animationId) || "martial_meteor_kick".equals(animationId)) {
+        if ("martial_suigetsu".equals(animationId)
+                || "martial_moon_wheel".equals(animationId)
+                || "martial_gengetsu".equals(animationId)) {
             return new WeaponStanceRegistry.LimbBends(4.0f, -38.0f, -44.0f, 14.0f, 22.0f);
         }
         if (category == WeaponCategory.MARTIAL_ARTS) {

@@ -662,7 +662,9 @@ public final class WeaponStanceManager {
             if (skill.phase() == SaoAnimationPhase.PRE_MOTION && skill.preMotionProgress() < 0.78f) {
                 PlayerAnimationManager.ActivePlayerAnim activeAnim = PlayerAnimationManager.getActiveAnim(player.getId());
                 boolean isIaiDrawSkill = activeAnim != null
-                        && ("katana_flash_draw".equals(activeAnim.animationId()) || "katana_draw".equals(activeAnim.animationId()));
+                        && ("katana_tsujikaze".equals(activeAnim.animationId())
+                        || "katana_iai".equals(activeAnim.animationId())
+                        || "katana_draw".equals(activeAnim.animationId()));
                 boolean wasSheathed = activeAnim == null
                         || activeAnim.startSnapshot() == null
                         || activeAnim.startSnapshot().katanaSheathed();
