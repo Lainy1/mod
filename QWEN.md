@@ -33,7 +33,7 @@ This file provides full project context, build/sync/launch commands, and verific
   - `docs\sao_stances_geckolib_spa.txt`
   - `docs\sao_skills_full_spec_geckolib_spa.txt`
 - **SAO Anime Canon Reference**:
-  - `C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\references\sao_anime_canon.md`
+  - `.qwen\skills\sao-mc-verifier\references\sao_anime_canon.md`
 
 ## 4. Build, Sync, Launch & Verification Workflow
 
@@ -45,17 +45,17 @@ Whenever `gradlew build` (or `reobfJar`) succeeds, run the SAO verification pipe
 
 1. **Sync jars into `servermod_skills\libs\`** (copies deps from `docs\а\` + latest built jars from `servermod_armors\build\libs\` and `servermod_weapons\build\libs\`):
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\scripts\sync_mods.ps1"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.qwen\skills\sao-mc-verifier\scripts\sync_mods.ps1"
    ```
 2. **Launch Minecraft Forge 1.20.1 (`runClient`)**:
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\scripts\launch_minecraft.ps1" -WaitSeconds 90
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.qwen\skills\sao-mc-verifier\scripts\launch_minecraft.ps1" -WaitSeconds 90
    ```
    (Pass `-Restart` if an older `runClient` Java process is already running.)
 3. **Inspect Runtime & Capture Screenshots**:
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\scripts\inspect_sao_runtime.ps1"
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\scripts\verify_showcase.ps1"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.qwen\skills\sao-mc-verifier\scripts\inspect_sao_runtime.ps1"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.qwen\skills\sao-mc-verifier\scripts\verify_showcase.ps1"
    ```
    Or capture a single frame with `capture_minecraft.ps1`.
    Verify in `latest.log` that all expected mods (`servermod_skills`, `servermod_armors`, `servermod_weapons`, `servermod`, `geckolib`, `smoothplayeranimations`, `curios`, `wildfire_gender`) loaded with zero `ERROR`, `FATAL`, `Mixin`, `ClassNotFoundException`, or missing `.geo.json` / `.animation.json` / `.png` errors.
@@ -68,7 +68,7 @@ Whenever `gradlew build` (or `reobfJar`) succeeds, run the SAO verification pipe
 5. **Close-and-Fix Gate (`< 100%`)**:
    If similarity is below `100%`, close Minecraft immediately:
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.gemini\config\plugins\sao-mc-verifier\skills\sao-mc-verifier\scripts\stop_minecraft.ps1"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.qwen\skills\sao-mc-verifier\scripts\stop_minecraft.ps1"
    ```
    Then fix the concrete code/animation/model/texture/VFX/UI discrepancies, rebuild, and re-verify.
 
