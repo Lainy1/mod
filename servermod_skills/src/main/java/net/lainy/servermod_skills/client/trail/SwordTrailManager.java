@@ -287,24 +287,17 @@ public final class SwordTrailManager {
         float itemRotXDeg = 0.0f;
         float itemRotYDeg = 0.0f;
         float itemRotZDeg = 0.0f;
-        if (!offHand && activeAnim != null) {
-            net.lainy.servermod_skills.weapon.WeaponCategory cat = activeAnim.stanceCategory() != null
-                    ? activeAnim.stanceCategory()
-                    : net.lainy.servermod_skills.weapon.WeaponCategory.resolveActiveCategory(player);
-            net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.WeaponStance st =
-                    cat != null ? net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.get(cat) : null;
-            if (rapierThrust && st != null) {
-                net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform thrustItem =
-                        switch (activeAnim.animationId()) {
-                            case "dagger_rapid_bite", "one_hand_vorpal_strike", "vorpal_strike",
-                                    "one_hand_rage_spike", "thrust_linear", "dual_crimson_splash" ->
-                                    new net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -76f, 4f, 0f);
-                            default -> st.mainHandItem();
-                        };
-                itemRotXDeg = thrustItem.rotXDeg();
-                itemRotYDeg = thrustItem.rotYDeg();
-                itemRotZDeg = thrustItem.rotZDeg();
-            }
+        if (!offHand && activeAnim != null && rapierThrust) {
+            net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform thrustItem =
+                    switch (activeAnim.animationId()) {
+                        case "dagger_rapid_bite", "one_hand_vorpal_strike", "vorpal_strike",
+                                "one_hand_rage_spike", "thrust_linear", "dual_crimson_splash" ->
+                                new net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -82f, 0f, 0f);
+                        default -> new net.lainy.servermod_skills.client.anim.WeaponStanceRegistry.ItemTransform(0.0f, -0.025f, -0.01f, -84f, 0f, 0f);
+                    };
+            itemRotXDeg = thrustItem.rotXDeg();
+            itemRotYDeg = thrustItem.rotYDeg();
+            itemRotZDeg = thrustItem.rotZDeg();
         }
 
         // Exact handheld blade direction in hand-local space:
@@ -315,7 +308,7 @@ public final class SwordTrailManager {
                 Mth.sin(thetaBase),
                 -Mth.cos(thetaBase),
                 0.0f,
-                (float) Math.toRadians(-itemRotYDeg * (useLeftPose ? -1f : 1f)),
+                (float) Math.toRadians(itemRotYDeg * (useLeftPose ? -1f : 1f)),
                 (float) Math.toRadians(-itemRotZDeg * (useLeftPose ? -1f : 1f))
         );
 
@@ -330,7 +323,7 @@ public final class SwordTrailManager {
         );
 
         // Shoulder pivot in Minecraft model coordinates (+X = player left, +Y = down from 1.501, -Z = forward)
-        float shoulderX = useLeftPose ? 0.34f : -0.34f;
+        float shoulderX = useLeftPose ? 0.3125f : -0.3125f;
         float bodyXRad = pose.bodyX() * blendWeight;
         float bodyYRad = (mirror ? -pose.bodyY() : pose.bodyY()) * blendWeight;
         float shoulderY = 0.14f + 0.61f * (1.0f - Mth.cos(bodyXRad));

@@ -226,9 +226,9 @@ public final class SaoVerifyShowcase {
             equipAndReset(mc, "servermod_weapons:katana", null, -24f);
         }));
         // Clear previous stance before entering Dual Blades so 0.40s X-cross opens cleanly from t = 0.0s
-        STEPS.add(new ShotStep(null, 5, () -> equipAndReset(mc, (Item) null, null, 0f)));
-        // Dual Blades 0.40s X-cross entry (capture peak at 5 ticks = ~3 ticks client render inside X-cross!) and settled stance
-        STEPS.add(new ShotStep("09_stance_dual_blades_cross.png", 5, () ->
+        STEPS.add(new ShotStep(null, 8, () -> equipAndReset(mc, (Item) null, null, 0f)));
+        // Dual Blades 0.40s X-cross entry (capture peak at 6 ticks inside X-cross hold window) and settled stance
+        STEPS.add(new ShotStep("09_stance_dual_blades_cross.png", 6, () ->
                 equipAndReset(mc, "servermod_weapons:elucidator", "servermod_weapons:dark_repulser", 0f)));
         STEPS.add(new ShotStep("10_stance_dual_blades_idle.png", 14, () ->
                 runOnServer(mc, (srv, sp) -> resetPlayerPose(mc, sp, -14f, 6.0f))));

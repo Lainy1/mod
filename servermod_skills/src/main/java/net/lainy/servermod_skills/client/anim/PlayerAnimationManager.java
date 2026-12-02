@@ -95,11 +95,13 @@ public final class PlayerAnimationManager {
         int hInterval = Math.max(1, hitIntervalTicks);
         int rTicks = Math.max(4, recoveryTicks);
 
-        WeaponCategory stanceCat = null;
+        WeaponCategory stanceCat = resolveCategoryFromAnimId(animationId);
         WeaponStanceManager.StanceSnapshot snapshot = null;
         Entity entity = level.getEntity(entityId);
         if (entity instanceof Player player) {
-            stanceCat = WeaponCategory.resolveActiveCategory(player);
+            if (stanceCat == null) {
+                stanceCat = WeaponCategory.resolveActiveCategory(player);
+            }
             float partialTick = Minecraft.getInstance().getFrameTime();
             snapshot = WeaponStanceManager.captureStanceSnapshot(player, partialTick);
         }
@@ -122,6 +124,23 @@ public final class PlayerAnimationManager {
                 hitTicks != null ? hitTicks : EMPTY_TICKS,
                 snapshot
         ));
+    }
+
+    @Nullable
+    private static WeaponCategory resolveCategoryFromAnimId(@Nullable String animId) {
+        if (animId == null) {
+            return null;
+        }
+        if (animId.startsWith("one_hand_")) return WeaponCategory.ONE_HANDED_SWORD;
+        if (animId.startsWith("curved_")) return WeaponCategory.CURVED_SWORD;
+        if (animId.startsWith("axe_")) return WeaponCategory.TWO_HANDED_BATTLE_AXE;
+        if (animId.startsWith("greatsword_")) return WeaponCategory.TWO_HANDED_SWORD;
+        if (animId.startsWith("rapier_")) return WeaponCategory.RAPIER;
+        if (animId.startsWith("dagger_")) return WeaponCategory.DAGGER;
+        if (animId.startsWith("martial_")) return WeaponCategory.MARTIAL_ARTS;
+        if (animId.startsWith("katana_")) return WeaponCategory.KATANA;
+        if (animId.startsWith("dual_")) return WeaponCategory.DUAL_BLADES;
+        return null;
     }
 
     @Nullable

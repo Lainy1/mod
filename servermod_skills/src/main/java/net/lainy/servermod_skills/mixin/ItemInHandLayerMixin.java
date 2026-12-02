@@ -84,10 +84,10 @@ public abstract class ItemInHandLayerMixin {
                             || "dual_crimson_splash".equals(activeAnim.animationId()))
                     && st != null) {
                 WeaponStanceRegistry.ItemTransform thrustItem = switch (activeAnim.animationId()) {
-                    case "dagger_rapid_bite" -> new WeaponStanceRegistry.ItemTransform(0.0f, 0.01f, -0.04f, -76f, 4f, 0f);
+                    case "dagger_rapid_bite" -> new WeaponStanceRegistry.ItemTransform(0.0f, 0.01f, -0.04f, -82f, 0f, 0f);
                     case "one_hand_vorpal_strike", "vorpal_strike", "one_hand_rage_spike", "thrust_linear", "dual_crimson_splash" ->
-                            new WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -76f, 4f, 0f);
-                    default -> st.mainHandItem();
+                            new WeaponStanceRegistry.ItemTransform(0.0f, 0.02f, -0.05f, -82f, 0f, 0f);
+                    default -> new WeaponStanceRegistry.ItemTransform(0.0f, -0.025f, -0.01f, -84f, 0f, 0f);
                 };
                 if (activeSkill.phase() == SaoAnimationPhase.PRE_MOTION) {
                     WeaponStanceRegistry.ItemTransform startItem = snap != null ? snap.mainItem() : st.mainHandItem();

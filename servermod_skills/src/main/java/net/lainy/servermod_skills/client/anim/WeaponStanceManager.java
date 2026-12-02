@@ -270,8 +270,9 @@ public final class WeaponStanceManager {
             onCategoryEntered(state, desired);
             state.blendWeight = Math.min(1f, state.blendWeight + dt * enterRate);
         } else if (state.displayedCategory != desired) {
-            state.blendWeight = Math.max(0f, state.blendWeight - dt * 8.5f);
-            if (state.blendWeight <= 0.05f) {
+            float switchRate = (desired == WeaponCategory.DUAL_BLADES) ? 16.0f : 8.5f;
+            state.blendWeight = Math.max(0f, state.blendWeight - dt * switchRate);
+            if (state.blendWeight <= 0.10f) {
                 state.displayedCategory = desired;
                 onCategoryEntered(state, desired);
             }

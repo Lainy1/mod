@@ -1566,76 +1566,84 @@ public final class PlayerSkillAnimRegistry {
     }
 
     private static StrikeStep buildQuadruplePainStep(int hitIdx, boolean isFinal) {
-        // 4 точных укола в крест: верх-лево -> верх-право -> низ-лево -> финальный центр/низ-право
+        // 4 точных выпада крестом вперёд: верх-лево -> верх-право -> низ-лево -> финальный центр
         float pitch = switch (hitIdx % 4) {
-            case 0, 1 -> -102f;
-            case 2 -> -78f;
-            default -> -90f;
+            case 0, 1 -> -94f;
+            case 2 -> -80f;
+            default -> -88f;
+        };
+        float yaw = switch (hitIdx % 4) {
+            case 0, 2 -> 6f;
+            case 1 -> -6f;
+            default -> 0f;
         };
         float roll = switch (hitIdx % 4) {
-            case 0, 2 -> 18f;
-            case 1 -> -2f;
-            default -> 8f;
+            case 0, 2 -> 14f;
+            case 1 -> -4f;
+            default -> 6f;
         };
         float lunge = isFinal ? 16f : 11f;
         return new StrikeStep(
                 CharacterPose.deg(0, 16, 6, -40, 0, -54, 4, 8, 30, -4, -24, -22, 4, 24, -30, 0, 8, 0.0f),
-                CharacterPose.deg(-1, 12, lunge, -38, 0, pitch, 0, roll, 36, -8, -32, -32, 4, 32, -32, 6, lunge, isFinal ? 0.03f : 0.01f),
+                CharacterPose.deg(-1, 12, lunge, -38, 0, pitch, yaw, roll, 36, -8, -32, -32, 4, 32, -32, 6, lunge, isFinal ? 0.03f : 0.01f),
                 true, false, 0, 6
         );
     }
 
     /**
-     * Star Splash (Звёздный всплеск) — точная каноничная последовательность из 8 ударов:
-     *   0, 1, 2: 3 быстрых укола в грудь (лево / центр / право)
-     *   3, 4:    2 укола в открытые ноги
-     *   5:       сильный рубящий удар сверху вниз
-     *   6:       сильный рубящий удар снизу вверх
-     *   7:       финальный тяжёлый пробивающий выпад в грудь!
+     * Star Splash (Звёздный всплеск) — по en.namu.wiki все 8 ударов — стремительные уколы рапирой строго вперёд!
+     *   0..2: 3 быстрых укола в грудь (лево / центр / право)
+     *   3..4: 2 быстрых укола в нижнюю зону
+     *   5..6: 2 диагональных укола по верхним точкам звезды
+     *   7:    финальный мощный пробивающий выпад в центр!
      */
     private static StrikeStep buildStarSplashStep(int hitIdx, boolean isFinal) {
         if (isFinal) {
             return new StrikeStep(
-                    CharacterPose.deg(4, 16, 12, -42, 0, -48, 4, 8, 34, -4, -28, -28, 4, 28, -32, 0, 14, 0.04f),
-                    CharacterPose.deg(2, 12, 22, -36, 0, -90, 0, 8, 44, -10, -38, -42, 4, 42, -36, 6, 26, -0.08f),
+                    CharacterPose.deg(2, 16, 12, -42, 0, -48, 4, 8, 34, -4, -28, -28, 4, 28, -32, 0, 14, 0.04f),
+                    CharacterPose.deg(2, 12, 22, -36, 0, -88, 0, 6, 44, -10, -38, -42, 4, 42, -36, 6, 26, -0.04f),
                     true, false, 0, 6
             );
         }
         return switch (hitIdx) {
-            // 0..2: 3 rapid chest thrusts
+            // 0..2: 3 rapid chest thrusts forward
             case 0, 1, 2 -> {
+                float chestYaw = switch (hitIdx) {
+                    case 0 -> 8f;
+                    case 1 -> 0f;
+                    default -> -8f;
+                };
                 float chestRoll = switch (hitIdx) {
-                    case 0 -> 20f;
-                    case 1 -> 8f;
-                    default -> -4f;
+                    case 0 -> 14f;
+                    case 1 -> 4f;
+                    default -> -6f;
                 };
                 yield new StrikeStep(
-                        CharacterPose.deg(0, 16, 8, -40, 0, -56, 4, 8, 30, -4, -26, -24, 4, 24, -30, 0, 9, 0.0f),
-                        CharacterPose.deg(0, 12, 12, -38, 0, -92, 0, chestRoll, 34, -8, -32, -30, 4, 30, -32, 6, 13, 0.01f),
+                        CharacterPose.deg(0, 16, 8, -40, 0, -52, 4, 8, 30, -4, -26, -24, 4, 24, -30, 0, 9, 0.0f),
+                        CharacterPose.deg(0, 12, 12, -38, 0, -88, chestYaw, chestRoll, 34, -8, -32, -30, 4, 30, -32, 6, 13, 0.01f),
                         true, false, 0, 6
                 );
             }
-            // 3..4: 2 rapid thrusts to unguarded legs in low crouch
+            // 3..4: 2 rapid lower thrusts forward
             case 3, 4 -> {
-                float legRoll = (hitIdx == 3) ? 18f : -2f;
+                float legYaw = (hitIdx == 3) ? 7f : -7f;
+                float legRoll = (hitIdx == 3) ? 12f : -4f;
                 yield new StrikeStep(
-                        CharacterPose.deg(6, 16, 14, -40, 0, -46, 4, 8, 30, -4, -26, -30, 4, 30, -32, 0, 16, -0.08f),
-                        CharacterPose.deg(8, 12, 20, -38, 0, -68, 0, legRoll, 34, -8, -32, -36, 4, 36, -34, 6, 20, -0.10f),
+                        CharacterPose.deg(4, 16, 12, -40, 0, -48, 4, 8, 30, -4, -26, -28, 4, 28, -32, 0, 14, -0.04f),
+                        CharacterPose.deg(6, 12, 18, -38, 0, -76, legYaw, legRoll, 34, -8, -32, -34, 4, 34, -34, 6, 18, -0.06f),
                         true, false, 0, 6
                 );
             }
-            // 5: high airborne leap downward strike
-            case 5 -> new StrikeStep(
-                    CharacterPose.deg(-12, 12, -4, -36, 0, -142, 0, 8, 28, -4, -24, -26, 4, 26, -30, 0, 4, 0.34f),
-                    CharacterPose.deg(10, 12, 18, -38, 0, -58, 0, 10, 38, -8, -34, -32, 4, 32, -32, 6, 18, 0.22f),
-                    true, false, 0, 6
-            );
-            // 6: strong rising strike from below
-            default -> new StrikeStep(
-                    CharacterPose.deg(10, 14, 16, -40, 0, -46, 4, 10, 30, -4, -26, -28, 4, 28, -32, 0, 14, -0.04f),
-                    CharacterPose.deg(-14, 12, -4, -34, 0, -134, 0, 8, 36, -8, -32, -26, 4, 26, -30, 6, 4, 0.14f),
-                    true, false, 0, 6
-            );
+            // 5..6: 2 high-speed upper-point forward thrusts
+            default -> {
+                float highYaw = (hitIdx == 5) ? 9f : -9f;
+                float highRoll = (hitIdx == 5) ? 14f : -6f;
+                yield new StrikeStep(
+                        CharacterPose.deg(0, 14, 10, -40, 0, -50, 4, 8, 30, -4, -26, -26, 4, 26, -30, 0, 10, 0.0f),
+                        CharacterPose.deg(-2, 12, 16, -36, 0, -94, highYaw, highRoll, 36, -8, -32, -32, 4, 32, -32, 6, 16, 0.04f),
+                        true, false, 0, 6
+                );
+            }
         };
     }
 
